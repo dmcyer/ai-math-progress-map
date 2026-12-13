@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>人工智能接连宣称攻克数学难题，这一页按时间、验证程度和项目类别整理这件事（核对到 2026 年 12 月 13 日上午 9 时 10 分）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfdfc; --paper:#fff; --ink:#111; --muted:#59564e; --line:#111; --soft:#efede6;
+  --big:#0e7c86; --civic:#1d7a3a; --verify:#b57f04; --gold:#e8a812; --anon:#7a3fa0;
+  --openai:#0e7c86; --anthropic:#d94f1e; --google:#2456c8; --uni:#1d7a3a; --warn:#c81e1e;
+  --hatch:rgba(200,30,30,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141413;--paper:#1e1e1c;--ink:#f2efe6;--muted:#b8b2a4;--line:#f2efe6;--soft:#2b2a26;
+  --big:#2fb3bf;--civic:#4cc06a;--verify:#e8b93e;--anon:#c08ce0;--openai:#2fb3bf;--anthropic:#ff7a45;
+  --google:#6f93ff;--uni:#4cc06a;--warn:#ff6b6b;--hatch:rgba(255,107,107,.10)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;font-size:16.5px;line-height:1.8;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{min-height:44px;font:inherit}
+a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+.rung,.ev,.card,.panel,.chain>div,.placed-item,.compare-row>div{min-width:0;overflow-wrap:break-word}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",monospace}
+p{margin:0 0 14px}
+p:last-child{margin-bottom:0}
+.note{font-size:14.5px;color:var(--muted);line-height:1.8}
+section{padding:56px 0 8px;scroll-margin-top:76px}
+.sec-head{border-bottom:4px solid var(--line);padding-bottom:16px;margin-bottom:26px}
+.sec-head .no{display:inline-block;font-weight:900;font-size:14px;background:var(--ink);color:var(--bg);padding:4px 12px;margin-bottom:14px;line-height:1.6}
+h2{font-size:clamp(26px,4vw,40px);line-height:1.3;margin:0 0 12px;font-weight:900;letter-spacing:-.01em;max-width:960px}
+.sec-head p{margin:0;color:var(--muted);max-width:920px;line-height:1.85}
+h3{font-size:21px;line-height:1.5;margin:30px 0 12px;font-weight:900}
+/* ---------- hero ---------- */
+.hero{padding:40px 0 34px;border-bottom:4px solid var(--line)}
+.cutoff{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;font-weight:700;line-height:1.65}
+.cutoff span{border:2px solid var(--line);padding:5px 12px;background:var(--paper)}
+.cutoff span:first-child{background:var(--ink);color:var(--bg)}
+h1{font-family:"Archivo Black","Noto Sans SC",sans-serif;font-size:clamp(34px,6.6vw,76px);line-height:1.14;letter-spacing:-.01em;margin:24px 0 0;font-weight:900;max-width:1020px}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--anthropic)}
+.threeq{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:3px solid var(--line);background:var(--paper);margin:32px 0 0}
+.threeq>div{padding:22px;border-right:2px solid var(--line);line-height:1.85}
+.threeq>div:last-child{border-right:0}
+.threeq .q{font-weight:900;font-size:15px;margin-bottom:10px;line-height:1.6}
+.threeq .bignum{font-family:"Archivo Black","Noto Sans SC",sans-serif;font-size:clamp(38px,5vw,58px);line-height:1.05;margin-bottom:10px}
+.threeq .bignum.sentence{font-size:clamp(23px,2.8vw,32px);line-height:1.45}
+.threeq>div:nth-child(1){border-top:14px solid var(--anthropic)}
+.threeq>div:nth-child(2){border-top:14px solid var(--verify)}
+.threeq>div:nth-child(3){border-top:14px solid var(--big)}
+.hero-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:3px solid var(--line);border-top:0;background:var(--paper)}
+.hero-nums>div{padding:16px 18px;border-right:2px solid var(--line)}
+.hero-nums>div:last-child{border-right:0}
+.hero-nums .n{font-family:"Archivo Black","Noto Sans SC",sans-serif;font-size:clamp(26px,4vw,42px);line-height:1.1}
+.hero-nums .l{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.7}
+.warnbox{margin:22px 0 0;border:3px dashed var(--warn);padding:18px 20px;background:repeating-linear-gradient(45deg,transparent 0 14px,var(--hatch) 14px 28px);line-height:1.85}
+.warnbox b{color:var(--warn)}
+/* ---------- sticky nav ---------- */
+nav.toc{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 4px;padding-top:8px;padding-bottom:8px}
+nav.toc a{text-decoration:none;font-weight:700;font-size:13.5px;padding:8px 10px;min-height:40px;display:inline-flex;align-items:center;line-height:1.5}
+nav.toc a:hover{background:var(--ink);color:var(--bg)}
+/* ---------- legend ---------- */
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;border:3px solid var(--line);background:var(--paper);padding:18px 20px;margin-bottom:26px;font-size:15px;line-height:1.75}
+.legend .item{display:flex;gap:12px;align-items:flex-start}
+.legend .sw{flex:0 0 auto;width:34px;height:24px;margin-top:3px;border:3px solid var(--line)}
+.legend .sw.big{background:var(--big);border-color:var(--big)}
+.legend .sw.civic{background:var(--civic);border-color:var(--civic)}
+.legend .sw.verify{background:var(--gold);border-color:var(--gold)}
+.legend .sw.anon{background:var(--anon);border-color:var(--anon)}
+.legend .sw.dashed{border-style:dashed;border-color:var(--warn);background:repeating-linear-gradient(45deg,transparent 0 6px,var(--hatch) 6px 12px)}
+.legend .sw.solid{border-color:var(--ink)}
+/* ---------- lanes / event cards ---------- */
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.lane-head{padding:18px 20px;color:#fff;line-height:1.8;margin-bottom:16px}
+.lane-head.big{background:var(--big)}
+.lane-head.civic{background:var(--civic)}
+.lane-head .lane-title{font-family:"Archivo Black","Noto Sans SC",sans-serif;font-size:clamp(21px,3vw,28px);line-height:1.3;margin-bottom:8px}
+.lane-head p{margin:0;font-size:15px}
+.ev{background:var(--paper);border:3px solid var(--line);padding:18px;margin-bottom:16px;line-height:1.8}
+.ev.unconfirmed{border-style:dashed;border-color:var(--warn);background-image:repeating-linear-gradient(45deg,transparent 0 16px,var(--hatch) 16px 32px)}
+.ev.turning{border-width:4px;border-color:var(--anthropic)}
+.ev .when{font-size:14px;font-weight:700;color:var(--muted);line-height:1.7;margin-bottom:6px}
+.ev .ttl{font-weight:900;font-size:18.5px;line-height:1.5;margin:0 0 8px}
+.ev .one{margin:0 0 10px}
+.ev .statusline{font-size:14.5px;font-weight:700;line-height:1.75;margin:0 0 12px}
+.ev .statusline .dot{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+.ev-body{display:none;border-top:2px solid var(--line);padding-top:16px;margin-top:4px}
+.ev.open .ev-body{display:block}
+.expandbtn{width:100%;text-align:left;background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:10px 14px;font-weight:700;cursor:pointer;line-height:1.65}
+.expandbtn:hover{background:var(--ink);color:var(--bg)}
+.categorybox{border:2px solid var(--line);padding:12px 16px;margin:0 0 14px;background:var(--soft);line-height:1.8}
+.categorybox h4,.claimgrid h4{margin:0 0 6px;font-size:15px;line-height:1.6}
+.claimgrid{display:grid;gap:14px;margin:0 0 14px}
+.claimgrid>div{border:2px solid var(--line);padding:14px 16px;line-height:1.85}
+.bvs{font-size:14px;line-height:1.9;margin:0}
+.bv{font-family:"JetBrains Mono",monospace;background:var(--soft);padding:2px 7px;margin:2px 3px 2px 0;display:inline-block;font-size:12.5px;line-height:1.6}
+/* ---------- ladder ---------- */
+.ladder{display:grid;gap:14px}
+.rung{border:3px solid var(--line);background:var(--paper);padding:18px 20px;line-height:1.8}
+.rung .rung-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:10px}
+.rung .rung-no{font-family:"Archivo Black","Noto Sans SC",sans-serif;font-size:15px;background:var(--ink);color:var(--bg);padding:3px 10px;line-height:1.6}
+.rung .rung-name{font-weight:900;font-size:20px;line-height:1.45}
+.rung .proves{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+.rung .proves>div{border:2px solid var(--line);padding:12px 16px;font-size:15.5px;line-height:1.8}
+.rung .proves b{display:block;margin-bottom:4px}
+.rung .placed{display:grid;gap:10px}
+.placed-item{border-left:14px solid var(--verify);background:var(--soft);padding:12px 16px;line-height:1.8;font-size:15.5px}
+.placed-item b{display:block;font-size:16.5px}
+.rung:nth-child(1){margin-right:12%}
+.rung:nth-child(2){margin-right:10%}
+.rung:nth-child(3){margin-right:8%}
+.rung:nth-child(4){margin-right:6%}
+.rung:nth-child(5){margin-right:4%}
+.rung:nth-child(6){margin-right:2%}
+.rung:nth-child(7){margin-right:0;border-width:4px}
+.rung .empty{color:var(--muted);font-size:15px}
+/* ---------- comparison ---------- */
+.compare-table{border:3px solid var(--line);background:var(--paper)}
+.compare-row{display:grid;grid-template-columns:1fr 300px 1fr;border-bottom:2px solid var(--line)}
+.compare-row:last-child{border-bottom:0}
+.compare-row>div{padding:18px 20px;line-height:1.85}
+.compare-row>div+div{border-left:2px solid var(--line)}
+.compare-row .mid{background:var(--soft);font-weight:700}
+.compare-row .civic-cell{border-top:10px solid var(--civic)}
+.compare-row .bigco-cell{border-top:10px solid var(--big)}
+.compare-row.head-row>div{font-weight:900;font-size:18px;line-height:1.55}
+.compare-row.head-row .civic-cell{background:var(--civic);color:#fff;border-top:0}
+.compare-row.head-row .bigco-cell{background:var(--big);color:#fff;border-top:0}
+.compare-row.head-row .mid{background:var(--ink);color:var(--bg)}
+.side-name{font-weight:900;display:block;margin-bottom:6px}
+/* ---------- bars ---------- */
+.bars{display:grid;gap:16px;margin:6px 0 14px}
+.bar-row{display:grid;gap:6px;font-size:15px;line-height:1.65}
+.bar-row .bl{font-weight:700}
+.bar-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.bar-track{background:var(--soft);height:30px;position:relative}
+.bar-fill{height:100%;min-width:3px}
+.bar-fill.hatched{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 6px,transparent 6px 12px)}
+.bar-val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14.5px;line-height:1.5;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);border-top:2px solid var(--line);padding-top:8px;line-height:1.6;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panel{border:3px solid var(--line);background:var(--paper);padding:22px;line-height:1.85}
+.panel h3{margin-top:0}
+/* ---------- controls / cards ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 14px;font-weight:700;cursor:pointer;border-radius:999px;line-height:1.55;font-size:14.5px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
+.search{flex:1 1 280px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:999px}
+.countline{font-size:15px;color:var(--muted);margin:0 0 16px;line-height:1.75}
+.cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.cardgrid .ev{margin-bottom:0}
+/* ---------- deep dive ---------- */
+details.dive{border:3px solid var(--line);background:var(--paper);margin-bottom:18px}
+details.dive>summary{cursor:pointer;font-weight:900;font-size:clamp(18px,2.6vw,22px);line-height:1.55;padding:18px 20px;list-style:none}
+details.dive>summary::-webkit-details-marker{display:none}
+details.dive>summary::after{content:"点击这里可以展开这一部分的完整内容。";display:block;font-size:14px;font-weight:700;color:var(--muted);margin-top:6px}
+details.dive[open]>summary::after{content:"点击这里可以收起这一部分的完整内容。"}
+details.dive>summary:hover{background:var(--soft)}
+.dive-body{border-top:2px solid var(--line);padding:22px;line-height:1.85}
+.dive-body h3:first-child{margin-top:0}
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:3px solid var(--line);background:var(--paper);margin:14px 0}
+.chain.chain3{grid-template-columns:repeat(3,1fr)}
+.chain>div{padding:18px;border-right:2px solid var(--line);position:relative;font-size:15px;line-height:1.8}
+.chain>div:last-child{border-right:0}
+.chain .step{display:block;font-weight:900;font-size:13.5px;color:var(--anthropic);line-height:1.6;margin-bottom:6px}
+.chain b{display:block;font-size:16.5px;line-height:1.5;margin-bottom:6px}
+.chain .arr{position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;background:var(--gold);color:#111;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.chain>div:last-child .arr{display:none}
+.logic{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:14px 0}
+.logic .box{border:3px solid var(--line);background:var(--paper);padding:16px 18px;flex:1 1 200px;font-size:15px;line-height:1.8}
+.logic .box b{display:block;font-size:16.5px;line-height:1.5;margin-bottom:6px}
+.logic .box.done{background:var(--civic);color:#fff;border-color:var(--civic)}
+.logic .box.missing{border-style:dashed;border-color:var(--warn)}
+.logic .op{align-self:center;font-weight:900;font-size:14px;max-width:130px;text-align:center;line-height:1.6}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{border:3px solid var(--line);background:var(--paper);padding:20px;line-height:1.85}
+.card .top{height:10px;margin:-20px -20px 16px}
+.card h3{margin:0 0 10px;font-size:19.5px}
+.card p,.card li{font-size:15.5px;line-height:1.85}
+.card ul{margin:8px 0 14px;padding-left:20px}
+.card li{margin-bottom:10px}
+.card .meta{font-size:14px;color:var(--muted);font-weight:700;line-height:1.7;margin-bottom:8px}
+.status{display:inline-block;font-size:14px;font-weight:900;padding:5px 12px;margin:2px 4px 12px 0;border:2px solid var(--line);line-height:1.65}
+.status.rumor{background:repeating-linear-gradient(45deg,#fff 0 6px,#f3c1c1 6px 12px);color:#7a1010;border-color:var(--warn)}
+@media (prefers-color-scheme:dark){.status.rumor{background:repeating-linear-gradient(45deg,#2a1414 0 6px,#4a1d1d 6px 12px);color:#ffb3b3}}
+.risk{display:grid;gap:10px}
+.risk>div{display:grid;grid-template-columns:300px 1fr;gap:16px;border:2.5px solid var(--line);padding:15px 18px;background:var(--paper);font-size:15.5px;line-height:1.8;align-items:center}
+.risk b{font-size:16px;line-height:1.55}
+.risk .safe{border-left:14px solid var(--civic)}
+.risk .midr{border-left:14px solid var(--gold)}
+.risk .danger{border-left:14px dashed var(--warn)}
+.player .summary{font-size:19px;font-weight:900;line-height:1.55;margin:6px 0 12px}
+.bigstat{font-family:"Archivo Black","Noto Sans SC",sans-serif;font-size:clamp(30px,4.6vw,46px);line-height:1.2;margin:4px 0 12px}
+details.inner{margin-top:12px}
+details.inner>summary{cursor:pointer;font-weight:700;line-height:1.7;padding:8px 0}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--line);background:var(--paper)}
+.compare-side{padding:24px;line-height:1.85}
+.compare-side:first-child{border-right:2px solid var(--line)}
+.compare-side h3{margin-top:0;font-size:22px}
+.compare-side .bigword{font-family:"Archivo Black","Noto Sans SC",sans-serif;font-size:clamp(26px,4vw,40px);line-height:1.25;margin:4px 0 14px}
+.compare-side ul{margin:10px 0 0;padding-left:22px}
+.compare-side li{margin-bottom:12px}
+.compare-side.civic{border-top:14px solid var(--civic)}
+.compare-side.bigco{border-top:14px solid var(--big)}
+/* ---------- missing / sources ---------- */
+.rows{border:3px solid var(--line);background:var(--paper)}
+.rows .row{padding:16px 20px;border-bottom:2px solid var(--line);line-height:1.85}
+.rows .row:last-child{border-bottom:0}
+.rows ul{list-style:none;margin:0;padding:0}
+.rows li{padding:16px 20px;border-bottom:2px solid var(--line);line-height:1.85}
+.rows li:last-child{border-bottom:0}
+.rows.dashed{border-style:dashed}
+.srclist a{word-break:break-all;font-family:"JetBrains Mono",monospace;font-size:13px}
+footer{margin-top:64px;border-top:4px solid var(--line);padding:30px 0 48px;font-size:15px;color:var(--muted);line-height:1.85}
+footer .mono{word-break:break-all}
+@media(max-width:900px){
+  .threeq{grid-template-columns:1fr}
+  .threeq>div{border-right:0;border-bottom:2px solid var(--line)}
+  .threeq>div:last-child{border-bottom:0}
+  .hero-nums{grid-template-columns:1fr 1fr}
+  .hero-nums>div{border-bottom:2px solid var(--line)}
+  .legend{grid-template-columns:1fr}
+  .lanes,.two,.cardgrid,.grid2,.compare-grid{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .compare-side:first-child{border-right:0;border-bottom:2px solid var(--line)}
+  .compare-row{grid-template-columns:1fr}
+  .compare-row>div+div{border-left:0;border-top:1px solid var(--line)}
+  .compare-row .mid{order:-1}
+  .rung{margin-right:0!important}
+  .rung .proves{grid-template-columns:1fr}
+  .chain,.chain.chain3{grid-template-columns:1fr}
+  .chain>div{border-right:0;border-bottom:2px solid var(--line)}
+  .chain .arr{right:18px;top:auto;bottom:-13px;transform:rotate(90deg)}
+  .risk>div{grid-template-columns:1fr}
+  nav.toc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 4px;padding-top:6px;padding-bottom:6px}
+  nav.toc a{font-size:13px;padding:6px 8px;min-height:36px;line-height:1.45}
+  section{scroll-margin-top:156px}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="cutoff">
+    <span>这一页核对到了 2026 年 12 月 13 日上午 9 时 10 分。</span>
+    <span>这一页原来的材料来自 67 条投稿的字幕，后来的更新又核对了公开报道。</span>
+  </div>
+  <h1>人工智能在 2026 年接连宣称攻克了一批数学难题，<em>其中最受关注的是黎曼猜想。</em></h1>
+  <div class="threeq">
+    <div>
+      <p class="q">第一个问题是这段时间到底发生了什么。</p>
+      <div class="bignum">16 个事件</div>
+      <p>这一页统计了从 2026 年 5 月 20 日到 2026 年 12 月 12 日的 16 个主线事件。事件出现的间隔从几个月缩短到了几天，2026 年 12 月到 12 日为止已经出现了 7 个事件。</p>
+    </div>
+    <div>
+      <p class="q">第二个问题是哪些宣称已经通过了什么检查。</p>
+      <div class="bignum sentence">这一页把检查分成七层逐层说明。</div>
+      <p>黎曼猜想和扩展黎曼假设的形式化证明已经通过机器检查。abc 猜想等八项结果的公开材料里只有定理陈述，没有可以被计算机检查的完整证明。机器检查通过不等于人类同行评审已经完成。</p>
+    </div>
+    <div>
+      <p class="q">第三个问题是民间项目和大厂项目有什么不同。</p>
+      <div class="bignum sentence">这一页把两类项目分成六个方面逐项对照。</div>
+      <p>大厂项目通常由公司内部没有公开的模型生成主要结果。民间项目和大学项目通常把作者、代码或者检查记录公开出来。两类项目都可能做出正确成果，也都可能提出后来被修正的宣称。</p>
+    </div>
+  </div>
+  <div class="hero-nums">
+    <div><div class="n">67 条</div><div class="l">这是这次整理的投稿总数。我们只抓取了每条投稿的字幕文字，没有下载视频本身。</div></div>
+    <div><div class="n">7 个</div><div class="l">这是 2026 年 12 月到 12 日为止出现的主线事件个数。最后一个事件是 OpenAI 新增 12 篇手稿这件事，这 12 篇手稿只算成 1 个事件。</div></div>
+    <div><div class="n">6 个</div><div class="l">这是 OpenAI 主导的主线事件个数。按主要参与者计数时，Anthropic 和莱文特相关的事件有 7 个，是最多的。</div></div>
+    <div><div class="n">17.8 亿行</div><div class="l">这是谷歌团队为对称 q 稳定性猜想写的一份形式化证明的大约行数，准确数字是 1781952636 行。形式化证明就是把证明写成计算机能逐行检查的代码。</div></div>
+  </div>
+  <div class="warnbox">
+    <p><b>读这一页时，请把「有人宣称做到了」和「这件事已经被确认是真的」分开看。</b>下面写到的多数突破，都是公司或者个人自己对外宣称的成果。有些成果只公布了用 Lean 写成的形式化证明代码，还没有走完学术界通常的同行评议流程。Lean 是一种让计算机逐行检查证明步骤的证明助手。这一页对每个事件都分开写两件事：一是他们宣称自己做到了什么，二是这件事到目前为止被验证到了什么程度。</p>
+  </div>
+</div></header>
+
+<nav class="toc" aria-label="这一页的目录"><div class="wrap">
+  <a href="#timeline">点击这里可以看双泳道时间线</a>
+  <a href="#ladder">点击这里可以看验证阶梯</a>
+  <a href="#compare">点击这里可以看两类项目对照</a>
+  <a href="#scale">点击这里可以看证明规模图</a>
+  <a href="#cards">点击这里可以看全部事件卡片</a>
+  <a href="#deep">点击这里可以看深入阅读</a>
+  <a href="#missing">点击这里可以看缺少的材料和来源</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="timeline">
+  <div class="sec-head"><span class="no">第一部分</span>
+    <h2>十六个主线事件分成两条轨道排列，左边是大厂项目，右边是民间项目、大学项目、匿名项目和独立验证工作</h2>
+    <p>每条轨道里的事件都按时间顺序排列。每个事件默认只显示日期、参与者、一句话结论和一句话验证状态。点击任意一个事件下面的按钮，这个事件才会展开完整的宣称内容、验证状态和投稿编号。2026 年 11 月 20 日黎曼猜想被宣称证明这件事是整轮事件的转折点，所以这个事件的边框是橙色的。</p>
+  </div>
+  <div class="legend" aria-label="这一页的颜色和边框分别代表什么">
+    <div class="item"><span class="sw big"></span><span>青色代表大厂项目，也就是主要由大型科技公司内部团队推进、通常使用公司没有公开的内部模型的项目。</span></div>
+    <div class="item"><span class="sw civic"></span><span>绿色代表民间项目、大学项目和开放社区项目，也就是主要由个人、大学研究者、独立研究者或者开放社区成员推进的项目。</span></div>
+    <div class="item"><span class="sw verify"></span><span>黄色圆点代表这个事件包含公司之外的独立验证工作，也就是公司之外的数学家重新运行了检查程序并且公开了检查结果。</span></div>
+    <div class="item"><span class="sw anon"></span><span>紫色圆点代表这个事件的主要作者没有公开姓名，读者能够检查公开的代码，但是不知道作者是谁。</span></div>
+    <div class="item"><span class="sw dashed"></span><span>红色虚线边框和红色斜线纹理代表这项宣称还没有得到独立确认，读者不能把这项宣称直接读成已经确定的事实。</span></div>
+    <div class="item"><span class="sw solid"></span><span>黑色实线边框代表机器已经检查过这项成果的形式化陈述，但是机器检查通过仍然不等于人类同行评审已经完成。</span></div>
+  </div>
+  <div class="lanes">
+    <div>
+      <div class="lane-head big">
+        <div class="lane-title">这一条轨道放的是大厂项目</div>
+        <p>这一条轨道里有 14 个事件。这些事件的主要成果由 OpenAI、Anthropic 或者谷歌的内部团队和内部模型生成。外部研究者能够检查公司公开的手稿和代码，但是通常不能使用同一个模型重复整个生成过程。</p>
+      </div>
+      <div id="lane-big"></div>
+    </div>
+    <div>
+      <div class="lane-head civic">
+        <div class="lane-title">这一条轨道放的是民间、大学、匿名与独立验证工作</div>
+        <p>这一条轨道里有 2 个事件。这 2 个事件分别来自山东大学团队和身份没有公开的个人。公司之外的独立验证工作还出现在左边轨道的两个事件里，因为那两个事件的主要成果来自大厂，独立检查由公司之外的数学家完成。公开材料能够让错误更容易被发现，但是公开材料本身不自动证明结论正确。</p>
+      </div>
+      <div id="lane-civic"></div>
+    </div>
+  </div>
+  <div class="two" style="margin-top:8px">
+    <div class="panel"><h3>下面这张图按月份数主线事件，读者可以看出事件出现的速度在变快</h3>
+      <div class="bars" id="bymonth"></div>
+      <p>2026 年 5 月和 8 月各有 1 个事件，那时还只是偶尔出现一次。到了 11 月，一个月里出现了 4 个事件。12 月的主线事件统计到 12 日，已经出现了 7 个事件。这 7 个事件里，最后 1 个是 OpenAI 在 12 月 12 日新增 12 篇手稿这件事。页面把新增手稿这件事算成 1 个事件，没有把 12 篇手稿分别算成 12 个事件。把这件事算进时间线，只表示 OpenAI 公开了这批手稿并且其中一项形式化证明通过了机器检查，不表示 12 篇手稿的全部结论都已经被数学界确认。</p>
+    </div>
+    <div class="panel"><h3>下面这张图按主要参与者数主线事件，每个事件只算给一个主要参与者</h3>
+      <div class="bars" id="byactor"></div>
+      <p>VP 不等于 VNP 那个事件算给了 Anthropic，因为是 Anthropic 先公布的。OpenAI 在 5 小时之后也公布了同样的结论，细节写在时间线里那个事件的展开内容中。按这个口径，Anthropic 和莱文特相关的事件有 7 个，是最多的。OpenAI 有 6 个事件，OpenAI 的第 6 个事件是它在 2026 年 12 月 12 日新增 12 篇手稿这件事。这两张图只能说明这 16 个主线事件的分布，不能说明全部成果的总数，因为主线表本身只挑了最重要的事件。</p>
+    </div>
+  </div>
+</section>
+
+<section id="ladder">
+  <div class="sec-head"><span class="no">第二部分</span>
+    <h2>验证阶梯把一项宣称从公开到正式承认分成七层，每一层都单独说明它证明了什么、没有证明什么</h2>
+    <p>这一部分把五个最受关注的宣称分别放到它们目前到达的层级。页面不用一个总状态概括全部事件，因为不同宣称到达的层级并不相同。读者从下往上读这架阶梯，就能看出每一项宣称还差哪几步。</p>
+  </div>
+  <div class="ladder">
+    <div class="rung">
+      <div class="rung-head"><span class="rung-no">第一层</span><span class="rung-name">这一层是有人公开宣称自己解决了某个问题</span></div>
+      <div class="proves">
+        <div><b>这一层能够证明的事情是下面这件。</b>这一层只能证明宣布者在某个日期公开说出了这项宣称。</div>
+        <div><b>这一层不能证明的事情是下面这件。</b>这一层不能证明宣称的内容是真的，因为读者还看不到可以检查的证明。</div>
+      </div>
+      <div class="placed">
+        <div class="placed-item"><b>莱文特·阿尔珀格宣布的 abc 猜想等八项结果目前停在这一层和下一层之间。</b>他公开的压缩包里有 41 个 Lean 文件，总计 7424 行代码。每一个文件都写出了一个定理陈述，但是每一个证明的位置都写着表示证明缺失的占位词 sorry。所以公开材料里有 41 个定理陈述，但是有 0 个可以被计算机检查的完整证明。</div>
+      </div>
+    </div>
+    <div class="rung">
+      <div class="rung-head"><span class="rung-no">第二层</span><span class="rung-name">这一层是宣布者公开了写给人阅读的手稿</span></div>
+      <div class="proves">
+        <div><b>这一层能够证明的事情是下面这件。</b>这一层证明读者已经能够读到宣布者写出的论证，数学家可以开始逐段检查论证有没有漏洞。</div>
+        <div><b>这一层不能证明的事情是下面这件。</b>这一层不能证明论证每一步都成立，因为手稿公开只是检查的开始，不是检查的结论。</div>
+      </div>
+      <div class="placed">
+        <div class="placed-item"><b>OpenAI 的 Schanuel 猜想手稿目前到达了这一层。</b>这篇手稿有 21 页，OpenAI 已经把手稿公开出来。智利天主教大学数学家 Hector Pasten 公开评价说，数学家过去不知道怎样处理这个问题，OpenAI 给出的证明很短。这段话只是一位数学家的公开评价，不能写成 Schanuel 猜想已经得到数学界正式确认。下面这个链接打开的是 OpenAI 已经公开的 Schanuel 猜想手稿：<a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf</a></div>
+      </div>
+    </div>
+    <div class="rung">
+      <div class="rung-head"><span class="rung-no">第三层</span><span class="rung-name">这一层是宣布者把命题写成了计算机能够识别的形式化陈述</span></div>
+      <div class="proves">
+        <div><b>这一层能够证明的事情是下面这件。</b>这一层证明命题已经被翻译成 Lean 能够识别的陈述，计算机可以开始检查配套的证明代码。</div>
+        <div><b>这一层不能证明的事情是下面这件。</b>这一层不能证明翻译是准确的，因为形式化陈述写错时，计算机检查的就不是手稿宣称的那个命题。</div>
+      </div>
+      <div class="placed">
+        <div class="placed-item"><b>OpenAI 手稿中的 abc 猜想目前到达了这一层。</b>麻省理工学院验证页面的模块重放覆盖了 abc 猜想证明的 927 个模块，模块重放说明这些模块能够被 Lean 内核接受。但是 2026 年 12 月 13 日的公开核查文章写明，它没有找到 abc 猜想证明的独立检查记录。独立检查记录还需要说明检查者核对了哪一个目标陈述，以及形式化陈述是否对应手稿中的 abc 猜想。在没有这份记录时，不能把 abc 猜想写成已经得到独立确认。</div>
+      </div>
+    </div>
+    <div class="rung">
+      <div class="rung-head"><span class="rung-no">第四层</span><span class="rung-name">这一层是机器已经检查完形式化证明并且报告全部通过</span></div>
+      <div class="proves">
+        <div><b>这一层能够证明的事情是下面这件。</b>这一层证明形式化证明的每一步都符合 Lean 的逻辑规则，计算机没有在代码内部找到逻辑缺口。</div>
+        <div><b>这一层不能证明的事情是下面这件。</b>这一层不能证明形式化陈述准确表达了手稿宣称的数学命题，因为机器检查的对象是写进代码的陈述，不是手稿里的自然语言命题。</div>
+      </div>
+      <div class="placed">
+        <div class="placed-item"><b>OpenAI 的扩展黎曼假设形式化证明已经到达这一层，并且检查由公司之外的记录确认。</b>麻省理工学院网站上的验证页面记录了 1081 个模块和 199784 行 Lean 代码的检查结果。验证页面报告的当前状态是全部检查通过，无网络沙箱构建在 210 秒内完成，5 个目标定理只依赖 Lean 的 3 个标准公理。Michael Rubinstein 和 Andrew Sutherland 也分别运行了这份证明，并且两项检查都通过了。两位检查者都强调，机器检查确认的是 OpenAI 写出的形式化陈述，两位检查者都没有说机器检查已经代替了人类同行评审。下面这个链接打开的是麻省理工学院网站上的验证状态页面：<a href="https://math.mit.edu/~drew/erh/">https://math.mit.edu/~drew/erh/</a></div>
+        <div class="placed-item"><b>谷歌的对称 q 稳定性猜想证明也到达了这一层，但是检查只由作者团队自己完成。</b>作者团队自己完成了 30 次分段检查。2026 年 12 月 9 日至 12 月 11 日的公开材料仍然写明，团队之外的人还没有完整重跑这套证明，论文也还没有完成同行评审。所以作者团队自己的检查不能写成独立确认。</div>
+      </div>
+    </div>
+    <div class="rung">
+      <div class="rung-head"><span class="rung-no">第五层</span><span class="rung-name">这一层是数学家审查了形式化陈述和手稿命题是否准确对应</span></div>
+      <div class="proves">
+        <div><b>这一层能够证明的事情是下面这件。</b>这一层证明代码里要证明的命题没有写错，机器检查的结果确实对应宣布者宣称的那个数学问题。</div>
+        <div><b>这一层不能证明的事情是下面这件。</b>这一层不能证明人类数学家已经理解证明为什么成立，因为对应关系审查只核对命题，不解释证明思路。</div>
+      </div>
+      <div class="placed">
+        <div class="placed-item"><b>2026 年 11 月 20 日宣布的黎曼猜想证明已经到达这一层。</b>Lean 形式化研究组织和 Mathlib 倡议在 2026 年 11 月 21 日发表联合声明，表示他们确认这份代码证明的正是 Mathlib 中已经审定的黎曼猜想陈述。Mathlib 是 Lean 的大型数学库。菲尔兹奖得主梅纳德表示，他认为这个证明的可信度在 98% 到 99% 之间。麻省理工学院的 Andrew Sutherland 检查后发现，这个证明同时也证明了广义黎曼猜想。</div>
+        <div class="placed-item"><b>OpenAI 的扩展黎曼假设还没有完成这一层。</b>普通黎曼猜想在挑战文件中直接使用了 Mathlib 已经审定的定义，这一点使普通黎曼猜想的形式化陈述更容易核对。扩展黎曼假设、Hecke L 函数和 Artin L 函数使用了 OpenAI 自己写出的定义。数学家仍然需要逐条审查这些自定义定义是否与通常数学定义一致。</div>
+      </div>
+    </div>
+    <div class="rung">
+      <div class="rung-head"><span class="rung-no">第六层</span><span class="rung-name">这一层是同一领域的独立专家完成了人类同行评审</span></div>
+      <div class="proves">
+        <div><b>这一层能够证明的事情是下面这件。</b>这一层证明独立专家已经读完论证、检查了定义，并且判断证明真正解决了宣布者宣称的问题。</div>
+        <div><b>这一层不能证明的事情是下面这件。</b>这一层不能自动带来奖金和正式承认，因为正式承认通常还有发表、等待年限和广泛接受等额外规则。</div>
+      </div>
+      <p class="empty">这一页统计的五项重点宣称都还没有完成这一层。黎曼猜想的人类可读完整证明还没有出现，数学家还没有得到一篇可以从头读到尾的完整自然语言证明。OpenAI 在 2026 年 12 月 12 日新增的 12 篇手稿也还没有完成人类同行评审。</p>
+    </div>
+    <div class="rung">
+      <div class="rung-head"><span class="rung-no">第七层</span><span class="rung-name">这一层是学术机构正式承认结果并且按规则发放奖金</span></div>
+      <div class="proves">
+        <div><b>这一层能够证明的事情是下面这件。</b>这一层证明结果已经走完正式程序，学术机构愿意把结果写进正式记录。</div>
+        <div><b>这一层不能证明的事情是下面这件。</b>这一层不能代替前面每一层的检查，因为正式承认是前面检查完成之后的结果，不是检查本身。</div>
+      </div>
+      <p class="empty">这一页统计的宣称都还没有到达这一层。克莱数学研究所是设立千禧年大奖难题并提供每题 100 万美元奖金的机构。该研究所在 2026 年 12 月 4 日发表声明，称 2026 年 11 月 20 日的宣布是具有重大历史意义的时刻，但是该研究所没有宣布黎曼猜想已经被正式解决，也没有发放奖金。该研究所的规则要求解答发表在得到承认的期刊上，要求发表后至少经过两年，还要求解答得到数学界的广泛接受。</p>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="sec-head"><span class="no">第三部分</span>
+    <h2>民间项目和大厂项目的区别，主要在于谁在做、用什么模型做、公开什么材料，以及外部人员能检查到什么程度</h2>
+    <p>这一页所说的民间项目，是指主要由个人、大学研究者、独立研究者或者开放社区成员推进的项目。这一页所说的大厂项目，是指主要由大型科技公司内部团队推进、通常使用公司没有公开的内部模型、并且通常拥有远多于个人研究者的计算资源的项目。把两类项目分开，并不是说民间项目天然更可信，也不是说大厂项目天然更可信。民间项目可以做出正确成果，也可以做出错误宣称。大厂项目可以做出正确成果，也可以公布后来被撤回或者修正的手稿。</p>
+  </div>
+  <div class="compare-table">
+    <div class="compare-row head-row">
+      <div>这一栏写的是民间项目、大学项目和开放社区项目的情况。</div>
+      <div class="mid">中间这一栏说明每一行比较的是什么。</div>
+      <div>这一栏写的是大型科技公司项目的情况。</div>
+    </div>
+    <div class="compare-row">
+      <div class="civic-cell"><span class="side-name">民间项目这一边是这样。</span>民间项目的主要参与者是个人、大学研究者和开放社区成员。</div>
+      <div class="mid">这一行比较的是两类项目的参与者有什么不同。</div>
+      <div class="bigco-cell"><span class="side-name">大厂项目这一边是这样。</span>大厂项目的主要参与者是公司内部团队和公司内部模型。</div>
+    </div>
+    <div class="compare-row">
+      <div class="civic-cell"><span class="side-name">民间项目这一边是这样。</span>民间项目通常使用公开模型，或者使用研究者能够自行调用的模型。</div>
+      <div class="mid">这一行比较的是两类项目使用的模型来源有什么不同。</div>
+      <div class="bigco-cell"><span class="side-name">大厂项目这一边是这样。</span>大厂项目通常使用没有向外部研究者公开的内部模型，外部研究者不能使用同一个模型重复整个生成过程。</div>
+    </div>
+    <div class="compare-row">
+      <div class="civic-cell"><span class="side-name">民间项目这一边是这样。</span>民间项目通常公开作者姓名、代码、检查记录或者整理过程。</div>
+      <div class="mid">这一行比较的是两类项目公开的材料有什么不同。</div>
+      <div class="bigco-cell"><span class="side-name">大厂项目这一边是这样。</span>大厂项目通常公开手稿和部分代码，但是通常不公开模型权重、完整搜索过程和内部审查记录。模型权重是决定模型行为的大量数字参数。</div>
+    </div>
+    <div class="compare-row">
+      <div class="civic-cell"><span class="side-name">民间项目这一边是这样。</span>民间项目和大学项目的验证通常由作者之外的数学家、开放社区成员或者独立检查者完成。</div>
+      <div class="mid">这一行比较的是两类项目的验证顺序有什么不同。</div>
+      <div class="bigco-cell"><span class="side-name">大厂项目这一边是这样。</span>大厂项目的第一轮验证通常由公司内部完成，外部验证只能在公司公开材料之后开始。</div>
+    </div>
+    <div class="compare-row">
+      <div class="civic-cell"><span class="side-name">民间项目这一边是这样。</span>民间项目通常一次处理一个问题或者少数几个问题。</div>
+      <div class="mid">这一行比较的是两类项目的速度和规模有什么不同。</div>
+      <div class="bigco-cell"><span class="side-name">大厂项目这一边是这样。</span>大厂项目可以在一天内公开十几篇手稿，也可以在几周内公开数万篇形式化论文。OpenAI 在 2026 年 12 月 12 日一次新增了 12 篇手稿，谷歌的形式化论文项目在 2026 年 12 月 9 日的目录中列出了 24807 篇论文。</div>
+    </div>
+    <div class="compare-row">
+      <div class="civic-cell"><span class="side-name">民间项目这一边是这样。</span>民间项目的主要风险是作者身份不清、个人判断失误和检查资源不足。</div>
+      <div class="mid">这一行比较的是两类项目的主要风险有什么不同。</div>
+      <div class="bigco-cell"><span class="side-name">大厂项目这一边是这样。</span>大厂项目的主要风险是模型不公开、批量宣称超过外部审查速度，以及公司把原始研究材料包装成已经解决问题的新闻。OpenAI 自己的仓库说明提醒读者，一些没有形式化的结果可能存在问题，仓库历史记录还写明过去有手稿因为符号错误被撤回。</div>
+    </div>
+  </div>
+  <details class="dive" style="margin-top:22px">
+    <summary>两类项目各自有哪些具体例子，展开以后可以逐个查看</summary>
+    <div class="dive-body"><div class="compare-grid">
+    <div class="compare-side civic">
+      <div class="bigword">这一边是民间、大学与开放社区项目</div>
+      <h3>这类项目通常把作者、代码、检查记录或者整理过程公开出来</h3>
+      <p>民间项目和大学项目的一个共同特点，是外部人员通常能够看到作者、代码或者检查记录。外部人员能够看到这些材料，并不自动证明结论正确。公开材料的作用，是让错误更容易被发现，也让正确结论更容易被别人复现。</p>
+      <ul>
+        <li><b>哔哩哔哩用户「分析学爱好者」的长期追踪属于民间观察和整理工作。</b>这位创作者在 2026 年 11 月 11 日至 12 月 11 日发布了 67 条投稿。这些投稿的主要价值，是把分散消息整理成普通读者能够跟上的时间线。这位创作者的解说不能写成数学证明本身的验证。</li>
+        <li><b>山东大学李嘉旻和刘建亚的哥德巴赫猜想条件性证明属于大学研究者项目。</b>大学研究者项目通常有明确的作者姓名，读者可以把论文中的每一步归到具体作者名下。这类项目的公开速度通常慢于大厂批量发布手稿的速度，但是作者责任和学术署名通常更清楚。</li>
+        <li><b>匿名人士向普林斯顿大学数学家发送 450 万行 Lean 代码，属于身份没有公开的个人项目。</b>匿名项目可以公开全部代码，但是读者不知道作者是谁。代码公开使外部人员能够检查形式化证明。作者匿名使学术信用、利益冲突和后续答疑都更难追踪。</li>
+        <li><b>Michael Rubinstein 和 Andrew Sutherland 的独立检查，属于大学数学家和开放社区承担的验证工作。</b>Michael Rubinstein 是滑铁卢大学的数学家，Andrew Sutherland 是麻省理工学院的数学家。他们的价值不在于他们提出了新的猜想证明。他们的价值在于他们在公司之外重新运行了检查程序，并且公开了检查范围和检查结果。</li>
+      </ul>
+    </div>
+    <div class="compare-side bigco">
+      <div class="bigword">这一边是大型科技公司项目</div>
+      <h3>这类项目通常由公司内部未公开模型生成主要结果</h3>
+      <p>OpenAI、Anthropic 和谷歌 DeepMind 的项目属于大厂项目。外部研究者通常不能使用同一个内部模型重复整个生成过程。外部研究者能够检查公司公开的手稿和代码，但是外部研究者通常不能检查模型内部的搜索过程。</p>
+      <ul>
+        <li><b>大厂项目的公开速度和规模明显大于个人项目。</b>OpenAI 在 2026 年 12 月 12 日一次新增了 12 篇手稿。谷歌 DeepMind 的形式化论文项目在 2026 年 12 月 9 日的目录中列出了 24807 篇论文。这种批量公开会把审查压力转移给外部数学界。外部数学界需要在很短时间内判断大量手稿中哪些结论成立、哪些结论只是宣称。</li>
+        <li><b>大厂项目的署名方式和大学项目不同。</b>OpenAI 的 12 篇新手稿只署名 OpenAI。读者从手稿本身看不到具体研究人员姓名，也看不到内部模型名称。这种署名方式使公司成为对外承担责任的主体，但是它也使学术信用和个人责任更难分辨。</li>
+        <li><b>大厂项目并不天然比民间项目更可信。</b>OpenAI 自己的仓库说明提醒读者，一些没有形式化的结果可能存在问题。OpenAI 的仓库历史记录还写明，过去有手稿因为符号错误被撤回，也有手稿在公开后被修正。大厂的计算资源可以提高生成速度和形式化覆盖范围，但是计算资源不能代替独立审查。</li>
+      </ul>
+    </div>
+  </div></div>
+  </details>
+  <details class="dive">
+    <summary>两条来自 Hacker News 的材料分别能够证明什么、不能证明什么，展开以后可以查看完整说明</summary>
+    <div class="dive-body"><div class="grid2 interplay">
+    <div class="card"><div class="top" style="background:var(--openai)"></div>
+      <h3>Hacker News 转发的 Schanuel 猜想材料，说明大厂宣称进入了公共讨论</h3>
+      <p>用户转发的 Hacker News 第一条材料写明，OpenAI 声称证明了 Schanuel 猜想，并且给出了手稿的 PDF 链接。PDF 是可以在不同设备上保持排版不变的文档格式。这条材料本身不是新的数学证明。它只是把 OpenAI 已经公开的 Schanuel 猜想手稿带到了 Hacker News 的讨论区。</p>
+      <p>《Scientific American》报道说，智利天主教大学数学家 Hector Pasten 认为 Schanuel 猜想这一项特别值得注意。Hector Pasten 说，数学家过去不知道怎样处理这个问题，OpenAI 给出的证明很短，并且 Anthropic 没有宣称解决这个问题。这段话是一位数学家的公开评价。这段评价不能写成 Schanuel 猜想已经得到数学界正式确认。</p>
+      <p>下面这个链接打开的是 OpenAI 在 2026 年 12 月 11 日标注日期的 Schanuel 猜想手稿：<a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf</a></p>
+    </div>
+    <div class="card"><div class="top" style="background:var(--uni)"></div>
+      <h3>扩展黎曼假设的独立机器检查，说明大厂成果仍然需要公司之外的验证</h3>
+      <p>用户转发的 Hacker News 第二条材料写明，OpenAI 的扩展黎曼假设证明通过了 Lean 检查，并且给出了麻省理工学院网站上的验证状态页面。麻省理工学院网站上的验证页面记录了 OpenAI 数学仓库在提交版本 0a7d702ba75d 上的检查结果。扩展黎曼假设这一组解题模块和它们引用的仓库模块共有 1081 个模块和 199784 行 Lean 代码。检查在一台 192 核的亚马逊云服务器上运行。每一个运行证明代码的步骤都在没有网络连接的沙箱中运行。沙箱是把程序隔离起来运行的环境，程序在沙箱中不能随意访问外部网络和文件。</p>
+      <p>验证页面报告的当前状态是全部检查通过。无网络沙箱构建在 210 秒内完成，并且没有错误。5 个目标定理只依赖 Lean 的 3 个标准公理。公理是证明开始时直接接受为真的基本规则。Lean 内核重放和 lean4lean 重放都接受了全部 2008 个模块。这 2008 个模块包括扩展黎曼假设的 1081 个模块和 abc 猜想证明的 927 个模块。</p>
+      <p>2026 年 12 月 13 日的公开核查文章还写明，Michael Rubinstein 和 Andrew Sutherland 分别运行了扩展黎曼假设的 Lean 证明，并且两项检查都通过了。两位检查者都强调，机器检查确认的是 OpenAI 写出的形式化陈述。两位检查者都没有说机器检查已经代替了人类同行评审。</p>
+      <p>这项独立检查没有解决形式化陈述是否准确表达手稿命题的问题。验证页面明确写明，检查的对象是 OpenAI 在挑战文件中写出的形式化陈述。这些形式化陈述是否准确表达了手稿宣称的数学命题，是一个单独的问题，机器检查本身没有解决这个问题。普通黎曼猜想在挑战文件中直接使用了 Mathlib 已经审定的黎曼猜想定义。Mathlib 是 Lean 的大型数学库。这一点使普通黎曼猜想的形式化陈述更容易核对。扩展黎曼假设、Hecke L 函数和 Artin L 函数使用了 OpenAI 自己写出的定义。数学家仍然需要逐条审查这些自定义定义是否与通常数学定义一致。</p>
+      <p>abc 猜想的验证状态需要写得更谨慎。麻省理工学院验证页面的模块重放覆盖了 abc 猜想证明的 927 个模块。2026 年 12 月 13 日的公开核查文章同时写明，它没有找到 abc 猜想证明的独立检查记录。这两个说法并不矛盾。模块重放说明这些模块能够被 Lean 内核接受。独立检查记录还需要说明检查者核对了哪一个目标陈述、使用了什么比较方法，以及形式化陈述是否对应手稿中的 abc 猜想。在没有这份记录时，不能把 abc 猜想写成已经得到独立确认。</p>
+      <p>下面这个链接打开的是麻省理工学院网站上的扩展黎曼假设验证状态页面：<a href="https://math.mit.edu/~drew/erh/">https://math.mit.edu/~drew/erh/</a></p>
+    </div>
+  </div></div>
+  </details>
+</section>
+
+<section id="scale">
+  <div class="sec-head"><span class="no">第四部分</span>
+    <h2>下面这张图用对数尺度比较几份形式化证明的代码行数，读者可以看出不同项目的数量级差别</h2>
+    <p>对数尺度的意思是横轴每前进一格，数量扩大到原来的十倍。页面使用对数尺度，是因为普通尺度会让 17.8 亿行代码把其他项目压成看不见的短条。行数只能说明规模大小，不能说明证明的质量高低，而且这几份证明的来源和统计口径各不相同，所以这张图只适合用来感受数量级。</p>
+  </div>
+  <div class="panel">
+    <div class="bars" id="scalebars"></div>
+    <div class="axis" aria-label="这张图的横轴刻度说明">
+      <span>横轴最左端大约是一千行。</span><span>横轴每前进一格，行数扩大到原来的十倍。</span><span>横轴最右端大约是二十亿行。</span>
+    </div>
+    <p style="margin-top:16px">图里最大的一条是对称 q 稳定性猜想的形式化证明。这套代码的准确行数是 1781952636 行，分布在 656221 个文件中，未压缩大小约为 169.7 吉字节。其中绝大部分代码是机器生成的数值证书，也就是计算机可以逐项检查的小计算记录。真正供人阅读的核心证明代码约为 138380 行。它的规模大约是有限单群分类定理形式化证明的 40 倍，后者是 4300 万行。UP 主把这件事称为「数学工业化」的标志，他的意思是证明的规模已经大到了只能靠机器生产和机器检查的程度。</p>
+    <p>图里最小的一条是 abc 猜想等八项结果的公开压缩包。这个压缩包有 7424 行代码，但是这些代码只有定理陈述和表示证明缺失的占位词，所以行数小并不是它的问题，没有完整证明才是它的问题。OpenAI 新增材料的约 445 万行代码来自一家公开统计网站在 2026 年 12 月 12 日晚的统计，这个数字不能写成已经得到独立机构确认的最终数字。</p>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="sec-head"><span class="no">第五部分</span>
+    <h2>十六个事件也可以按参与者、项目类别和关键词筛选查看</h2>
+    <p>这一部分和第一部分的双泳道时间线使用同一批 16 个事件。双泳道时间线适合按时间顺序阅读，这一部分适合只看某一个参与者或者某一种项目类别的事件。每张卡片默认只显示一句话宣称和一句话验证状态，点击卡片下面的按钮以后，卡片才会展开完整解释。</p>
+  </div>
+  <div class="controls" id="filters"></div>
+  <div class="controls" id="catfilters"></div>
+  <div class="controls"><input class="search" id="q" type="search" placeholder="请在这里输入关键词搜索事件，例如输入黎曼、莱文特或者某个 BV 号" aria-label="请在这里输入关键词搜索事件"></div>
+  <p class="countline" id="countline"></p>
+  <div class="cardgrid" id="cardgrid"></div>
+  <p class="note" style="margin-top:16px">这里再说明一下统计口径。这 16 个事件里，前 15 个事件来自原文那张「一张表看懂主线」的表，最后 1 个事件是后来补充增加的 OpenAI 新增 12 篇手稿这件事。页面把新增 12 篇手稿这件事算成 1 个事件，没有把 12 篇手稿分别算成 12 个事件。67 条投稿里有 6 条讲的不是数学项目，深入阅读部分的最后一项里列出了这 6 条。所以不能把 67 减去 6 就说成有 61 项突破，因为很多投稿讲的是同一件事的不同侧面。</p>
+</section>
+
+<section id="deep">
+  <div class="sec-head"><span class="no">第六部分</span>
+    <h2>深入阅读部分把每个主题的完整经过分别收起来，读者想看哪一个主题就展开哪一个主题</h2>
+    <p>前面五部分已经把事件顺序、验证程度、项目类别和证明规模说清楚了。这一部分保留每个主题的完整细节，包括黎曼猜想的压缩过程、哥德巴赫猜想还差的条件、四个领域的进展、其他被提到的成果、参与者的情况、数学界的反应和 UP 主转去做数学教育的事情。每个主题默认收起，页面不会把全部细节同时摊开。</p>
+  </div>
+  <details class="dive">
+    <summary>黎曼猜想这件事的详细经过，展开以后可以查看机器检查、人类理解、奖金和正式承认三层分别进展到了哪里</summary>
+    <div class="dive-body"><p>这是这一轮事件里影响最大的一件事。2026 年 11 月 20 日深夜，Anthropic 的公司数学家莱文特·阿尔珀格（英文原名是 Levent Alpöge）宣称，他在 Claude 的辅助下，用人机协作的方式证明了黎曼猜想。他一开始说自然语言版的证明有「25 万页」，后来他自己承认这句话是开玩笑的。实际上他只公布了约 1700 万行用 Lean 写成的形式化证明代码，没有公布给人看的自然语言证明。Lean 是一种让计算机逐行检查证明步骤的证明助手。下面把这件事的最新状态拆成三层来写：第一层是机器检查，第二层是人类理解，第三层是奖金和正式承认。这三层不能混在一起，因为机器检查通过，不等于人类已经理解，也不等于奖金已经发放。</p>
+<h3>第一层是机器检查：计算机已经检查了代码，检查者也发表了声明</h3>
+  <p>UP 主在多条投稿里逐条追踪了验证的进展。按照他追踪到的顺序，机器检查这一层大致经历了下面这五步。需要注意的是，这五步是 UP 主根据公开消息整理的顺序，不是一个官方机构发布的正式审查报告。上一版更新在第二步里补上了发表联合声明的机构名称和日期。</p>
+  <div class="chain">
+    <div><span class="step">验证的第一步是下面这件事</span><b>多个人独立运行了这份代码</b>证明公布之后，多个人各自独立地把这份 Lean 代码运行了一遍。按照 UP 主的说法，30 小时之内，代码就被成功跑通了。代码能跑通，说明计算机检查下来，这个证明在形式上是成立的。<span class="arr">→</span></div>
+    <div><span class="step">验证的第二步是下面这件事</span><b>Lean 形式化研究组织和 Mathlib 倡议发表了联合声明</b>这两个组织在 2026 年 11 月 21 日发表联合声明，表示他们确认这份代码证明的正是 Mathlib 中已经审定的黎曼猜想陈述，也就是说代码要证明的命题没有写错，并且表示他们对证明的正确性有完全信心。<span class="arr">→</span></div>
+    <div><span class="step">验证的第三步是下面这件事</span><b>菲尔兹奖得主梅纳德给出了可信度估计</b>菲尔兹奖是数学界的重要奖项。得主梅纳德公开表示，他认为这个证明的可信度在 98% 到 99% 之间。也就是说，他认为这个证明几乎肯定是对的，但他没有把话说满到 100%。<span class="arr">→</span></div>
+    <div><span class="step">验证的第四步是下面这件事</span><b>丘成桐公开肯定了这项工作</b>当时正好在开纪念黎曼诞辰 200 周年的研讨会，丘成桐临时在自己的报告里加了一页幻灯片，评价说「数学进入了新纪元」。在这之后，学术共同体逐渐接受了这个结果。<span class="arr">→</span></div>
+    <div><span class="step">验证的第五步是下面这件事</span><b>后来发现它同时证明了广义黎曼猜想</b>麻省理工学院的 Andrew Sutherland 独立检查这份证明时发现，它证明的不只是黎曼猜想，还包括了关于狄利克雷 L 函数的广义黎曼猜想。广义黎曼猜想是黎曼猜想的推广版本，难度更高。后来这个更强的结论也得到了广泛的验证。</div>
+  </div>
+  <p style="margin-top:16px">这个证明用的是什么方法？陶哲轩事后评论说，这个证明「似乎利用了朗兰兹纲领和算术几何现代发展的全部力量」。UP 主对这句话的理解是：AI 并没有发明全新的数学工具，而是凭借比人强得多的注意力，把已有的工具组合了起来，完成了人一直没有组合出来的证明。UP 主把这种现象叫做「低垂果实」，意思是成果其实一直挂在那里，只是之前没有人够得着。这个说法是 UP 主的解释框架，不是已经得到证明的结论。另外，这位数学家的姓名在上一版更新中已经核对清楚：他的英文原名是 Levent Alpöge，中文译名统一写成莱文特·阿尔珀格。口播里出现过的其他读法不再使用。</p>
+
+  <h3>第二层是人类理解：数学家还没有得到可以从头读到尾的完整证明</h3>
+  <p>机器已经检查了代码，这件事并不自动等于人类数学家已经理解证明为什么成立。2026 年 12 月 8 日至 12 月 10 日的公开报道仍然写明，数学家还没有得到一篇可以从头读到尾的完整自然语言证明。数学家正在把代码整理成人类可以阅读的解释，但是这些解释截至 2026 年 12 月 13 日上午仍然没有完成。下面写的压缩工作，就是人类理解这一层正在进行的工作。</p>
+  <h3>数学家正在把这份证明压缩到人能读懂的程度</h3>
+  <p>原始证明有 1700 万行代码，计算机可以检查，但没有人能靠读它来理解证明的思路。于是接下来出现了一场压缩的竞赛：大家想办法把证明改写得越来越短，短到人有可能读懂。下面左图是 Lean 代码行数的变化，右图是自然语言版本页数的变化。左图的条形长度按对数刻度画，因为几个数字相差几百倍，如果按普通比例画，最短的那条会短到看不见；具体的行数以条形右边的标注为准。</p>
+  <div class="two">
+    <div class="panel"><h3>Lean 代码从约 1700 万行压缩到了几万行到几十万行</h3><div class="bars" id="leanbars"></div>
+      <p>原始版本是约 1700 万行。Anthropic 的研究员 Luke Sernau 和同事在 2026 年 11 月 25 日公开了较短的版本。不同公开材料记录的行数不一样：一些材料把可读版写成约 30 万行，把紧凑版写成约 7.6 万行；另一些材料把可读版写成 477124 行，把紧凑版写成 112827 行。左图把这两组数字都画了出来。这两组数字记录的可能是不同版本，也可能是不同的统计口径，所以不能在没有版本说明的情况下把其中一组写成唯一准确的最终数字。</p></div>
+    <div class="panel"><h3>自然语言版本从 1200 页压缩到 76 页</h3><div class="bars" id="pagebars"></div>
+      <p>自然语言版本是多位数学家接力写出来的：Bartosz Naskrecki 先写出了 1200 页；David 借助 Gemini 和 GPT 写出了 322 页；滑铁卢大学的 Michael Rubinstein 写出了 265 页；亚利桑那州立大学的 Jimmy Adriaenssola 写出了 117 页；最后 IHES 的 Robin Zhang 写出了 76 页，不过这一版更像一份形式化证明的导读，而不是完整的自然语言证明。UP 主的看法是：证明能被压缩到人能读的程度，说明「理解这个证明」这一步，正在被 AI 自己完成。但是按照 2026 年 12 月 8 日至 12 月 10 日公开报道的说法，可以从头读到尾的完整自然语言证明仍然没有出现，所以人类理解这一层还不能写成已经完成。</p></div>
+  </div>
+
+  <h3>下面分别说明反对的声音、没有成立的说法和奖金的问题</h3>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><div class="top" style="background:var(--warn)"></div><h3>有人公开反对这种做法</h3><p>一个叫「人类数学协会」的组织发表声明反对这个证明。他们的主要理由是：这个证明没有人能真正理解，也就没有人能为它负责，数学的理解被牺牲掉了。UP 主逐条反驳了这份声明，他认为这份声明发得太早了，因为当时证明的验证还在进行中。</p></div>
+    <div class="card"><div class="top" style="background:var(--gold)"></div><h3>同期出现的两个没有成立的说法</h3><p>第一件事是，有人发布了一份 940 页的、完全用传统方法写的广义黎曼猜想证明，作者是 Alexander Masurano，审阅者是 Brian Conrad。这份证明发布不到 2 小时，就被 GPT、Claude、Kimi 和 DeepSeek 查出了漏洞。第二件事是，物理学硕士 Jenny Nielsen 发表了文章论证这个证明为什么不成立，UP 主看过之后认为她的论证达不到专业水平。这两件事说明，在同一时期，错误的说法和正确的说法是混在一起出现的，需要逐条分辨。</p></div>
+    <div class="card"><div class="top" style="background:var(--anthropic)"></div><h3>第三层是奖金和正式承认：100 万美元奖金还没有发放</h3><p>黎曼猜想是克莱数学研究所设立的千禧年大奖难题之一。克莱数学研究所是设立这些难题并提供每题 100 万美元奖金的机构。该研究所在 2026 年 12 月 4 日发表声明，称 2026 年 11 月 20 日的宣布是具有重大历史意义的时刻，但是该研究所没有宣布黎曼猜想已经被正式解决，也没有发放奖金。该研究所的规则要求解答发表在得到承认的期刊上，要求发表后至少经过两年，还要求解答得到数学界的广泛接受。截至 2026 年 12 月 13 日上午，100 万美元奖金还没有发放。UP 主开玩笑说，千禧年难题一共 700 万美元奖金，照这个趋势可能一笔都发不出去。这句话是玩笑，不是研究所的正式说法。</p></div>
+  </div>
+  <p class="bvs" style="margin-top:16px">UP 主讲黎曼猜想这件事的投稿一共有 19 条，它们的 BV 号是：<span id="riemann-bv"></span></p></div>
+  </details>
+  <details class="dive">
+    <summary>哥德巴赫猜想还差最后一个条件，展开以后可以查看条件关系图和后续质疑</summary>
+    <div class="dive-body"><p>哥德巴赫猜想说的是：每一个大于 2 的偶数，都可以写成两个质数之和。这个猜想至今没有被完全证明。这一轮事件里，山东大学的刘建亚院士和李嘉旻发表了一项工作：他们证明了，只要两个条件同时成立，哥德巴赫猜想就成立。山东大学团队在 2026 年 11 月 13 日公开的是条件性证明，也就是他们证明了在广义黎曼猜想和两种附加谱假设中的任意一种同时成立时，哥德巴赫猜想成立。这个结果不能写成哥德巴赫猜想已经被无条件证明。他们的论文里没有声明使用 AI，UP 主看过之后认为，这篇论文手工推导的痕迹很重，看起来不像 AI 写出来的。</p>
+<div class="chain chain3">
+    <div><span class="step">这一步发生在 2026 年 8 月</span><b>他们先证明了一个弱一点的版本</b>他们在 arXiv 上发表论文，证明了「1+1.9」版本的哥德巴赫猜想。所谓 1+1.9，意思是：每个大偶数可以写成一个质数加上另一个数，而另一个数的质因子个数受到了限制，其中一个质因子小于另一个质因子的 0.9 次方。完全的哥德巴赫猜想相当于「1+1」。他们用的方法是传统的筛法。<span class="arr">→</span></div>
+    <div><span class="step">这一步发生在 2026 年 11 月 13 日</span><b>山东大学团队公开了条件性证明</b>山东大学团队在 2026 年 11 月 13 日公开了这项工作。论文证明的是：如果两种附加谱假设中的任意一种成立，并且广义黎曼猜想也成立，那么哥德巴赫猜想就成立。他们用的工具是四元数上的函数论，这和 OpenAI 攻克全维度局部光滑性猜想时用的工具属于同一类。他们宣称这个证明通过了形式化验证，可信度是 99.99%。<span class="arr">→</span></div>
+    <div><span class="step">这一步发生在 2026 年 11 月 20 日之后</span><b>两个条件里已经满足了一个</b>11 月 20 日黎曼猜想的证明公布之后，广义黎曼猜想这个条件被认为已经满足了。这样一来，剩下的就只有附加谱假设这一个条件。UP 主因此说，哥德巴赫猜想这个成果最后有可能归中国数学家所有。</div>
+  </div>
+  <h3>下面这张图把哥德巴赫猜想的条件关系说清楚</h3>
+  <p>下面这张图把逻辑关系画出来。左边两个框是需要的条件，右边是结论。两个条件必须同时成立，结论才能成立。现在的情况是：广义黎曼猜想这个条件已经满足，附加谱假设这个条件还没有满足。所以现在不能说哥德巴赫猜想已经被证明了，只能说它离被证明只差一个条件。</p>
+  <div class="logic">
+    <div class="box missing"><b>附加谱假设还没有被证明</b>论文里给出了两种附加谱假设，任意一种成立都可以。原文没有展开这两种假设的具体内容，所以这里也不猜测它们是什么。这是现在剩下的最后一个条件。</div>
+    <div class="op">再加上下面这个条件</div>
+    <div class="box done"><b>广义黎曼猜想已经被证明（按目前的验证状态）</b>11 月 20 日公布的黎曼猜想证明，后来被发现同时证明了广义黎曼猜想。这个条件的验证过程写在上一节里。</div>
+    <div class="op">两个条件都满足时可以推出右边这个结论</div>
+    <div class="box"><b>两个条件都满足时，哥德巴赫猜想成立</b>现在只有一个条件满足，所以哥德巴赫猜想还不能算被证明。等附加谱假设也被证明的那一天，这个结论才能成立。</div>
+  </div>
+  <h3>后续分析说明，剩下的附加谱假设并不是容易补上的小条件</h3>
+  <p>上一版更新补上了后来出现的后续分析。后续分析指出，山东大学团队提出的两种附加谱假设并不是已经解决的小条件。一种谱假设在若干具体数值情形下已经被后续计算指出不成立。另一种谱假设如果成立，就会推出更强的素数对渐近公式，而这个问题长期受到筛法奇偶性障碍的限制。筛法奇偶性障碍的意思是，传统筛法很难区分一个数到底含有奇数个还是偶数个素因子。这些后续分析仍然是预印本层面的材料，还没有完成同行评审。预印本是作者在期刊同行评审完成之前公开的论文版本。把这些放在一起看，结论是：哥德巴赫猜想截至 2026 年 12 月 13 日上午仍然没有得到无条件证明。</p>
+  <p>另外，2026 年 12 月 2 日公开的一篇预印本宣称，作者把哥德巴赫问题中的指数从 1.9 改进到了 1.745928，并且宣称主要定理已经在 Lean 4 中相对于已有数学结果得到形式化验证。这件事目前只能写成预印本作者的宣称，不能写成已经得到数学界确认的定理。</p>
+  <div class="grid2">
+    <div class="card"><div class="top" style="background:var(--uni)"></div><h3>很多人一起用 AI 攻哥德巴赫猜想</h3>
+      <p>除了山东大学的工作，还有一个叫 NPMYGO 的众筹算力项目，UP 主本人深度参与了这个项目。做法是把哥德巴赫猜想拆解成几千个小命题，任何人都可以领取一个小命题，用自己的 AI 去攻。参与的模型里也包括 Kimi 这样的国产模型。</p>
+      <p>在这个过程中，有两组人各自独立地做出了「全局 1+2 完全体」，也就是对所有大于 2 的偶数证明了 1+2 版本。一组是牛津大学和帝国理工学院的两位数学博士，他们是 UP 主的粉丝，他们的证明做了一部分形式化。另一组宣称他们的证明做了完整的形式化。</p>
+      <p class="note">这里补充一点历史背景，方便理解 1+2 的难度。中国数学家陈景润证明的 1+2，只对足够大的偶数成立，而「足够大」到底是从哪个数开始，他没有给出具体数值。2015 年有人算出了这个界，大约有 10 的（1.9×10¹⁵）次方那么多位。2024 年在假设广义黎曼猜想成立的前提下，这个界被压到了 53 万倍左右。</p></div>
+    <div class="card"><div class="top" style="background:var(--gold)"></div><h3>攻哥德巴赫的过程中，意外证明了另一个猜想</h3>
+      <p>2026 年 12 月 4 日，在攻哥德巴赫猜想的过程中，参与者意外地证明了克拉迪-卡陶猜想的偶数版本。这个猜想已经悬置了 57 年。证明的形式化工作是由三位匿名贡献者分工完成的，每个人做了一块。一直到 12 月 8 日，大家才意识到这个猜想已经被证明了。这个猜想是 1969 年提出的，2024 年有过进展，2026 年得到了定量的抵消结果。</p>
+      <p class="note">需要注意的是，「克拉迪-卡陶」是口播里的音译，这个猜想的原始名称还没有核对。原文猜测它可能是 Crandall–Cartwright，但这只是猜测，不能当作确定的名称使用。</p></div>
+  </div>
+  <p class="bvs" style="margin-top:16px">UP 主讲哥德巴赫猜想的投稿，BV 号是：<span class="bv">BV1cFsj6yENL</span><span class="bv">BV139sW6DEGZ</span><span class="bv">BV1X813znE5A</span><span class="bv">BV1Q4CbzbEA3</span><span class="bv">BV1Zj1uzHEwp</span><span class="bv">BV1ohCqzZECC</span><span class="bv">BV1RnWU6xEep</span></p></div>
+  </details>
+  <details class="dive">
+    <summary>复杂度理论、纳维-斯托克斯方程、密码学和不变子空间问题四个领域的进展，展开以后可以分别查看</summary>
+    <div class="dive-body"><p>除了黎曼猜想和哥德巴赫猜想，还有四个领域出现了值得单独讲的进展：复杂度理论、纳维-斯托克斯方程、密码学和不变子空间问题。下面每个领域用一种颜色标记。带红色斜纹的内容表示那是还没有得到证实的传闻。</p>
+<div class="grid2">
+    <div class="card"><div class="top" style="background:var(--anon)"></div><p class="meta">第一个领域是复杂度理论，这个领域研究的是问题到底有多难算。</p><h3>下面说明 P 与 NP 的问题和相关的几个结果</h3>
+      <p><span class="status rumor">「P=NP 已经被证明」目前只是传闻，还没有得到证实</span></p>
+      <p>先解释一下 P 和 NP 是什么。P 指的是这样一类问题：计算机能在多项式时间内把答案算出来，也就是计算时间随着问题规模增长得比较慢。NP 指的是这样一类问题：给你一个答案，计算机能在多项式时间内验证这个答案对不对。P 是否等于 NP，问的是「容易验证的问题，是不是也都容易求解」。这是计算机科学里最重要的问题之一。</p>
+      <p>有消息说 OpenAI 已经证明了 P=NP。UP 主对这个消息持观望态度，他的理由是：OpenAI 以往公布重大成果之前，通常会有意见领袖提前放出消息，而这一次只有零星的留言，没有出现以往那种阵势。他本人倾向于认为 P 不等于 NP。另外，众筹算力攻 P=NP 的项目也在运行。UP 主判断，靠公开模型反复随机尝试，是尝试不出这个结果的。</p>
+      <ul>
+        <li><b>VP 不等于 VNP，而且是在任意域上成立的。</b>2026 年 11 月 24 日，Anthropic 公布了论文，论文的署名作者是 Claude，他们宣称可信度是 99.99%。这篇论文引用了 OpenAI 在 10 月 7 日公布的那 722 篇论文。5 小时之后，OpenAI 也独立公布了同样的结论，并表示他们在 11 月 6 日就已经得到这个结果了。VP 和 VNP 是 P 和 NP 在代数计算模型下的对应概念，所以 VP≠VNP 可以看作 P≠NP 的代数版本。但是这两个结论不能互相推出：证明了 VP≠VNP，并不等于证明了 P≠NP。</li>
+        <li><b>指数时间假设被推翻了。</b>指数时间假设简称 ETH，它的大意是：某些问题必然需要指数级的时间才能解决，没有更快的算法。OpenAI 在 10 月 27 日公布的三个成果之一，就是推翻了这个假设。这个结果给 P=NP 提供了更多的证据。UP 主把推翻 ETH 和 VP≠VNP 放在一起看，认为这是「一个月内出现的两道曙光」，意思是 P 与 NP 的问题在一个月里从两个方向都有了进展。</li>
+        <li><b>矩阵乘法的指数被精确锁定为 2.25。</b>两个 n 阶矩阵相乘需要多少次运算，一直是算法研究的重要问题。运算次数大约是 n 的某个次方，这个次方就叫矩阵乘法指数，指数越小，算法越快。之前只知道在复数域上指数是 2.25，在其他域上大约是 2.371。OpenAI 在 11 月 25 日公布的九篇论文里，有一篇把任意域上的指数都精确锁定为 2.25。</li>
+        <li><b>线性规划有了强多项式时间算法。</b>这也是同批九篇论文里的成果。强多项式的意思是，算法的运算步数只取决于问题的规模，不取决于输入数字本身有多大。UP 主评价说，这个结果解决了运筹学里最大的一个公开问题。</li>
+        <li><b>他们还宣称创造了一个叫「张量欧式几何」的新工具。</b>这同样是同批论文里的说法。原文没有解释这个工具的定义，只记录了 UP 主的评价：他认为这是 AI 能够创造新的数学工具的证据，而不只是组合已有的工具。</li>
+      </ul>
+      <p class="bvs">讲这些内容的投稿，BV 号是：<span class="bv">BV1szyGzgEpt</span><span class="bv">BV1zKydzQERZ</span><span class="bv">BV1cY1czzEXB</span><span class="bv">BV1a3yBzsEPv</span><span class="bv">BV1MbCLzDEAc</span></p></div>
+
+    <div class="card"><div class="top" style="background:var(--openai)"></div><p class="meta">第二个领域是纳维-斯托克斯方程，这个方程的问题是千禧年难题之一。</p><h3>纳维-斯托克斯方程描述流体运动，它的两个版本先后被宣称攻克</h3>
+      <p>纳维-斯托克斯方程，简称 NS 方程，是描述黏性流体运动的方程，比如水和空气的流动。关于这个方程的解是否存在、是否光滑，是克莱数学研究所的千禧年难题之一。这个问题有几个不同的版本，原文里用 A、B、C、D 来区分。</p>
+      <ul>
+        <li><b>2026 年 9 月 9 日，OpenAI 先解决了 C 和 D 两个版本。</b>OpenAI 官方宣布，他们的内部推理模型攻克了 NS 方程。但实际上解决的是 C 和 D 两个较小的版本，这两个版本带有外力项，被认为是不太自然的版本。A 和 B 两个主要版本当时还没有解决。</li>
+        <li><b>2026 年 11 月 20 日，A 和 B 两个版本也被解决了。</b>莱文特·阿尔珀格和合作者 Bantaymaster（口播里也读作巴克马斯特）宣称拿下了 A、B 两个版本的完整结果，宣称通过了形式化验证，可信度是 99.99%。这一天同时也是黎曼猜想证明公布的日子，UP 主把这件事叫做「一日双杀千禧年难题」，意思是同一天里两个千禧年难题都有了结果。不过 NS 方程这件事被黎曼猜想的光芒盖住了，几乎没有引起什么反响。</li>
+        <li><b>后来有人质疑人类阅读版证明和 Lean 版本对不上。</b>伦敦国王学院和剑桥大学的数学家在 2026 年 10 月公开了一篇预印本，指出 OpenAI 写给人类阅读的证明和写给计算机检查的 Lean 版本在若干地方并不完全一致。这项质疑没有证明 OpenAI 的结论是错误的。它说明的是：计算机确认 Lean 版本逻辑自洽，并不自动证明 Lean 版本准确表达了人类阅读版的证明。所以人类阅读版的证明仍然需要独立检查，克莱数学研究所也没有确认这个结果已经解决了千禧年大奖难题。</li>
+        <li><b>这件事还有一个背景。</b>2026 年 7 月，奥特曼在一次 AI 大会上预告说，他们用 1 万个智能体、以没有层级的去中心化方式连续工作了大约 4 天，攻克了第一个千禧年难题。这次预告对应的产品是 GPT-6.2 的发布。</li>
+      </ul>
+      <p class="bvs">讲 NS 方程的投稿，BV 号是：<span class="bv">BV1wcyYzoEjA</span><span class="bv">BV1NvyYzeEbW</span><span class="bv">BV1JssQ65ESK</span><span class="bv">BV17dsa6HEN8</span></p></div>
+
+    <div class="card"><div class="top" style="background:var(--warn)"></div><p class="meta">第三个领域是密码学，这是这一轮事件里唯一直接影响现实系统的领域。</p><h3>密码学这件事从 RSA 要被攻破的传言开始，最后落到了四篇格密码论文上</h3>
+      <p>先解释两个背景概念。RSA 是现在广泛使用的一种加密方法，它的安全性建立在一个假设上：把两个大质数乘起来很容易，但反过来把乘积分解回质数非常难。如果有人证明了大数质因数分解可以在多项式时间内完成，RSA 就会被攻破。格密码是另一类加密方法，被认为是能够抵抗量子计算机攻击的后量子密码的主要候选。</p>
+      <ul>
+        <li><b>2026 年 11 月，先传出了一个令人紧张的说法。</b>传言说，AI 在麻省理工学院的一次密码学闭门会议上宣称，大数质因数分解属于 P，也就是说分解大数可以很快完成。这件事如果属实，会动摇 RSA 的安全性。《自然》杂志发文讨论了这件事。Anthropic 还成立了一个 21 人的组织，名字缩写是 CLG 或者 CIRG，专门研究这类成果应该如何披露、出了问题如何兜底。</li>
+        <li><b>11 月 30 日，这个传言被澄清了。</b>密码学家 Nadim Kobeissi 拿到了相关成果的副本，他看过之后表示：这个结果和 RSA 没有关系，它是格密码方面的成果。而且它是一个「量子拟多项式时间」的算法，意思是这个算法在理论上很优雅，但在工程上没有办法实际运行。所以，RSA 并没有被攻破。</li>
+        <li><b>12 月 1 日，Anthropic 正式公布了四篇格密码论文。</b>同时，一个由 21 位顶尖密码学家组成的审查组要求，各个实验室应该和密码学界合作，一起评估这些成果的影响。密码学家 Scott Aaronson 评价说：「我们得到的是一整块全新的数学真理大陆。」他的意思是，这批成果打开了一个之前没有人探索过的领域。</li>
+        <li><b>2026 年 12 月 2 日，美国国家安全局发布了加快迁移到后量子密码的建议。</b>后量子密码是设计来抵抗未来量子计算机攻击的新一代加密方法。美国国家安全局在这一天发布建议，要求加快向后量子密码迁移。</li>
+        <li><b>2026 年 12 月 5 日，OpenAI 和 Anthropic 发表了联合声明。</b>两家公司在联合声明中说，他们的研究人员在测试没有公开的模型时，分别发现了保护互联网的某些密码方法存在数学弱点。两家公司没有公布受影响的算法名称，没有公布攻击方法，也没有公布发现弱点的准确日期。两家公司在联合声明中写明，这些弱点不影响美国国家标准与技术研究院已经公布的后量子密码标准，也不构成对公众的直接威胁。两家公司还把自己系统迁移到后量子密码的时间提前到了 2027 年上半年，关键系统会更早完成迁移。谷歌 Chrome 浏览器计划从 2027 年 3 月 15 日起不再信任使用 P-256 密钥的证书颁发机构。P-256 是一种椭圆曲线加密参数。但是 OpenAI、Anthropic 和政府机构都没有在公开声明中确认 P-256 就是受影响的算法，所以不能把外界根据浏览器行动作出的推测写成已经确认的事实。亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI、甲骨文和美国国家安全局一起发表联合声明，呼吁加速迁移到后量子密码。Cloudflare 的首席执行官说，这件事「比 RSA 被攻克或许更糟」。</li>
+      </ul>
+      <p class="bvs">讲密码学的投稿，BV 号是：<span class="bv">BV1VNCTzNENd</span><span class="bv">BV1pJkkzUEkp</span><span class="bv">BV1cV1ezaEzM</span><span class="bv">BV1s11RzFEem</span><span class="bv">BV1gwk6zpELT</span></p></div>
+
+    <div class="card"><div class="top" style="background:var(--anthropic)"></div><p class="meta">第四个领域是泛函分析，不变子空间问题已经在这个领域悬置了上百年。</p><h3>不变子空间问题，被一篇 5 页的论文解决了</h3>
+      <p>先解释这个问题在问什么。在一个无限维的空间里，有一类变换叫做有界线性算子。不变子空间指的是空间的一部分，这部分经过变换之后，仍然落在这部分自己里面。如果这部分既不是只有零元素，也不是整个空间，就叫做非平凡的不变子空间。不变子空间问题问的是：在无限维可分希尔伯特空间上，每一个有界线性算子是不是都必然有一个非平凡的不变子空间。</p>
+      <p class="bigstat">论文只有 5 页</p>
+      <p>《Quanta Magazine》在 2026 年 12 月 11 日发表的文章写明，Anthropic 在 2026 年 12 月 2 日找到了这个反例。这个反例写在一篇只有 5 页的论文里，Claude 在这篇论文里给出了反例，说明答案是否定的：确实存在没有非平凡不变子空间的有界线性算子。这个结果建立在 OpenAI 那 722 篇论文中关于「超不变子空间问题」的工作基础之上。它还反驳了数学家 Enflo 在 2023 年得出的结论。Enflo 已经在 2026 年 9 月 28 日去世。UP 主把这件事形容为「人类数学家最后的冲锋，败给了 AI 的 5 页论文」。这篇论文宣称已经通过了形式化验证。</p>
+      <p>这篇论文公布之后，陶哲轩发了一条「一镜到底」的视频，也就是不剪辑、一次拍完的视频，但不是直播。他在 AI 的辅助下，用 1 小时读完了这篇论文，只在结尾用 Kimi 3.1 Pro 核对了一下基础内容。UP 主认为，这件事说明陶哲轩和 AI 之间出现了部分和解：他开始把 AI 当作阅读和核对的工具来使用。</p>
+      <p class="bvs">讲不变子空间问题的投稿，BV 号是：<span class="bv">BV1gwk6zpELT</span><span class="bv">BV1njk4zvEp6</span><span class="bv">BV1BkCFzdEjj</span><span class="bv">BV15pk1zVEVA</span></p></div>
+  </div>
+  <h3>密码学这件事里，哪些系统受到了影响</h3>
+  <p>下面把密码学部分涉及的三种系统分开列出来。其中有些是已经公开宣布的动作，有些是 UP 主自己的推测，推测的部分已经标明了，不要把推测当成已经证实的结论。</p>
+  <div class="risk">
+    <div class="safe"><b>目前的说法是 RSA 加密没有受到影响</b><span>传言被澄清之后，口径是这样的：Anthropic 的成果和 RSA 无关，他们也强调这个成果不影响现有的加密系统。所以现在没有证据表明 RSA 被攻破了。</span></div>
+    <div class="danger"><b>P-256 密钥：谷歌 Chrome 浏览器计划从 2027 年 3 月 15 日起不再信任使用它的证书颁发机构</b><span>P-256 是一种椭圆曲线加密参数。谷歌 Chrome 浏览器的这个计划是已经公布的动作。但是 OpenAI、Anthropic 和政府机构都没有在公开声明中确认 P-256 就是受影响的算法。外界根据浏览器行动作出的推测，还不能写成已经确认的事实。</span></div>
+    <div class="midr"><b>两家公司说这些弱点不影响已经公布的后量子密码标准</b><span>OpenAI 和 Anthropic 在 2026 年 12 月 5 日的联合声明中写明，这些弱点不影响美国国家标准与技术研究院已经公布的后量子密码标准，也不构成对公众的直接威胁。两家公司把自己系统迁移到后量子密码的时间提前到了 2027 年上半年，关键系统会更早完成迁移。美国国家安全局也在 2026 年 12 月 2 日发布了加快迁移到后量子密码的建议。</span></div>
+  </div></div>
+  </details>
+  <details class="dive">
+    <summary>其他被提到的成果，展开以后可以查看每项成果的详细版本</summary>
+    <div class="dive-body">
+      <p>下面这些卡片来自原文的第七节。其中多项成果和前面时间线里的事件是同一件事，这里写的是更详细的版本，所以不能把它们再数一遍，当成新的成果。真正不在主线时间线里的新增成果，是克拉迪-卡陶猜想、拓展黎曼猜想和孪生素数的新纪录这几项。OpenAI 在 2026 年 12 月 12 日新增 12 篇手稿这件事已经写进了主线时间线，下面第一张卡片写的是这件事的详细版本，不能再把它数成一项新的成果。</p>
+      <div class="grid3" id="moregrid" style="margin-top:16px"></div>
+      <div class="two" style="margin-top:16px">
+    <div class="panel"><h3>孪生素数的间隔上限，从 246 降到了 176</h3>
+      <p>孪生素数指的是相差 2 的一对质数，比如 11 和 13。孪生素数猜想说的是，这样的质数对有无穷多对。这个猜想还没有被证明，但数学家已经证明了一个弱一点的版本：存在无穷多对质数，它们的间隔不超过某个数。这个数越小，结论就越强，离猜想本身就越近。所以下面这张图里，条形越短，代表结果越强。</p>
+      <div class="bars" id="twinbars"></div>
+      <p>246 这个界是陶哲轩和梅纳德保持了多年的纪录。后来 GPT-6 把它降到了 186。2026 年 12 月 5 日，arXiv 上出现了一篇新论文，把界进一步降到了 176。这篇论文的 AI 使用声明里写明，它是 GPT、Claude 和 Gemini 人机协作完成的。UP 主本来想夸奖这篇论文是完全用传统方法做出来的，看到声明之后才知道不是。</p></div>
+    <div class="panel"><h3>谷歌把两万多篇论文写成了形式化代码，论文数量会随时间变化</h3>
+      <p class="bigstat">2026 年 12 月 5 日数到 27939 篇，2026 年 12 月 9 日的目录列出 24807 篇</p>
+      <p>谷歌 DeepMind 的 Formal Papers 项目在 2026 年 12 月 2 日至 12 月 6 日之间陆续出现在 GitHub 上。GitHub 是程序员公开存放和协作修改代码的网站。这个项目做的事情，是把已有的数学和计算机科学论文翻译成形式化代码，也就是把论文的证明翻译成计算机能检查的代码。2026 年 12 月 5 日的一次统计数到了 27939 篇论文，谷歌 DeepMind 自己在 2026 年 12 月 9 日更新的目录列出了 24807 篇论文。论文数量会因为项目方删除或更新条目而变化，所以这两个数字都是带日期的快照，不能把 28000 篇写成固定不变的最终数量。</p><p>这个项目的 Lean 证明可以通过计算机检查，并不自动证明 Lean 陈述准确翻译了原论文。谷歌 DeepMind 自己的说明提醒读者，人工智能生成的形式化内容预计会包含错误。这些条目由人工智能代理审查，原论文作者没有被联系确认。2026 年 12 月 5 日的统计发现 1109 篇论文带有「关键结论被证伪」一类的说明，但是这些说明可能来自翻译错误、省略的约定或隐藏假设，所以不能把这 1109 篇论文写成已经被证明写错了的论文。谷歌的目标被形容为「重构整个古法数学史山」，意思是用形式化的方式把已有的数学文献重新整理一遍。</p>
+      <div class="bars"><div class="bar-row"><span class="bl">2026 年 12 月 5 日的统计中有 1109 篇论文带有「关键结论被证伪」一类的说明。</span><div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--warn)"></div></div><span class="bar-val">1109 篇，约占 4%</span></div>
+      <div class="bar-row"><span class="bl">2026 年 12 月 5 日统计中的其余论文约占全部论文的 96%。</span><div class="bar-track"><div class="bar-fill" style="width:96%;background:var(--google)"></div></div><span class="bar-val">约 96%</span></div></div></div>
+  </div>
+    </div>
+  </details>
+  <details class="dive">
+    <summary>参与这些事情的公司和个人各自做了什么，展开以后可以逐个查看</summary>
+    <div class="dive-body">
+      <p>下面介绍这一轮事件里的主要参与者。每个参与者的做事方式不一样：有的公司一次公布大量成果，有的公司集中攻克最难的问题，有的公司靠投入资源建设基础设施。UP 主给每家公司都起了一个比喻性的说法，下面的介绍里会把比喻的意思用完整的话解释出来，这些比喻是 UP 主的总结，不是这些机构对自己的描述。</p>
+      <div class="grid3" id="playergrid" style="margin-top:16px"></div>
+    </div>
+  </details>
+  <details class="dive">
+    <summary>数学界的反应和争议，展开以后可以查看事实和观点分别是什么</summary>
+    <div class="dive-body"><p>这一节讲的是社会层面的反应：数学家们如何看待 AI 做数学这件事，他们之间有哪些分歧。下面会把事实和观点分开写。凡是写着「UP 主认为」或者「UP 主分析」的，都是 UP 主个人的判断，不是已经确定的结论。</p>
+<div class="grid3">
+    <div class="card"><div class="top" style="background:var(--warn)"></div><h3>人类数学协会公开反对 AI 做数学</h3><p>「人类数学协会」是 2026 年 9 月成立的一个组织，它的立场是捍卫用传统方法做数学，也就是 UP 主所说的「古法数学」。这个组织先后公开反对了两件事：一是 OpenAI 一次公布 722 篇论文的做法，二是 AI 证明黎曼猜想这件事。UP 主认为他们的声明写得没有道理。</p></div>
+    <div class="card"><div class="top" style="background:var(--ink)"></div><h3>莱顿宣言的规定，正在被现实冲撞</h3><p>2026 年 6 月发布的《莱顿人工智能与数学宣言》规定：论文的署名作者必须是人，荣誉和责任都归人类。但是现在已经出现了署名作者是 Claude 的论文，也出现了在致谢里感谢 AI 工具的做法。这两件事都和宣言的规定发生了冲突。也就是说，宣言定下的规则，还没有跟上实际发生的事情。</p></div>
+    <div class="card"><div class="top" style="background:var(--gold)"></div><h3>菲尔兹奖得主之间，态度分成了两极</h3><p>一方面，25 位菲尔兹奖得主联名发表公开信，反对 OpenAI 用批量公布论文的方式冲击数学界。另一方面，1998 年的菲尔兹奖得主理查德·伯切兹公开表示，AI 在各方面都比他强，已经没有理由再雇佣他了。UP 主把伯切兹称为「AI 投降派」，但同时也称赞他的坦荡。</p></div>
+    <div class="card"><div class="top" style="background:var(--openai)"></div><h3>陶哲轩的「低垂果实」解释</h3><p>陶哲轩在 2025 年 12 月提出了一个解释，这个解释源于当时关于 AI 解出 Erdős 冷门题目的争议。他的看法是：AI 的注意力比人类强得多，所以只要把已有的数学工具组合起来，AI 就能解决一批问题，不需要发明新工具。UP 主把这种现象叫做「低垂果实」，意思是这些成果本来就挂在够得着的地方，只是之前没有人去摘。陶哲轩还用过几个比喻，比如「核电厂排核废料」「烧火棍其实是自动步枪」，他还估计 AI 做数学的成功率可能只有 5%。2026 年 10 月 15 日，他曾经说黎曼猜想会在 2050 年之前被攻克。结果大约 40 天之后，黎曼猜想的证明就公布了。</p></div>
+    <div class="card"><div class="top" style="background:var(--anthropic)"></div><h3>丘成桐的态度是欢迎的</h3><p>丘成桐公开表示，发现数学真理用什么工具都是对的，荣誉是次要的。他称赞莱文特·阿尔珀格的工作「震动全世界」。在纪念黎曼诞辰 200 周年的研讨会上，他还临时在报告里加了一页幻灯片，评价说数学进入了新纪元。</p></div>
+    <div class="card"><div class="top" style="background:var(--google)"></div><h3>达特茅斯学院暂停招收数学博士生</h3><p>达特茅斯学院是「人工智能」这个术语诞生的地方。这所学院在 2026 年宣布，暂停 2027 到 2028 学年的数学博士招生。UP 主分析认为，主要原因不是 AI，而是财政紧缩：砍掉数学博士项目，每一届可以省下 400 万美元；同时美国国家科学基金会 NSF 也在削减对数学的资助。UP 主把这件事看作一个不祥的征兆。需要注意的是，停招是事实，停招的原因是 UP 主的分析。</p></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>路透社在 2026 年 12 月 12 日报道了两位数学教授的看法</h3>
+    <p>西北大学数学教授 Bryna Kra 说，数学领域在最近几个月发生的变化比过去一百年发生的变化还要大。纽约大学数学教授 Tristan Buckmaster 说，数学不只是知道一串正确陈述，数学还包括人类发现和理解为什么这些陈述成立。路透社还报道说，最强的数学人工智能工具仍然主要由科技公司控制，大学研究者通常用不到这些没有公开的模型。上面这些内容是受访者的观点和记者的报道，不能写成所有数学家的共同结论。</p></div>
+  <div class="panel" style="margin-top:16px"><h3>学术评价体系正在出现危机</h3>
+    <p>AI 生成的论文数量大幅增加，导致期刊投稿堵塞，审稿处理不过来。还出现了一种不合理的情况：作者诚实地声明自己使用了 AI，反而会被直接拒稿。与此同时，美国的博士后招聘开始更看重推荐信和面试，不再那么看重论文数量。国内的博士毕业也变得更难。UP 主本人受这些变化影响，已经从数学博士转成了数学硕士，把方向转到了数学教育。下一节讲的就是他转去做的事情。</p></div></div>
+  </details>
+  <details class="dive">
+    <summary>UP 主自己的方向已经从用 AI 解题转到用 AI 做数学教育，展开以后可以查看他正在做的事情</summary>
+    <div class="dive-body"><p>UP 主把用 AI 解决数学难题叫做 AI for Math 1.0。他认为这个方向已经被大公司做完了，个人没有继续做的空间。所以他把自己的方向转到了 AI for Math 2.0，也就是 AI for Math Education，用 AI 做数学教育。具体来说，他想做的事情是把 AI 给出的证明和结论解读给人听，帮助人真正理解。下面是他已经在做的三件事。</p>
+<div class="grid3">
+    <div class="card"><div class="top" style="background:var(--uni)"></div><h3>他用 AI 改写教材，并且把教材开源了</h3><p>他用 AI 反复迭代改进同济版的高等数学和线性代数教材。他已经开源了 4 本线性代数教材：一本是改进版，另外三本是为化学、机械和经济学专业定制的版本。定制版的做法是，用这些专业自己的例子来讲解线性代数，让学生能把数学概念和自己的专业联系起来。</p></div>
+    <div class="card"><div class="top" style="background:var(--gold)"></div><h3>他把教材做成了游戏主题的版本</h3><p>他写了《提瓦特的概率论与数理统计》，用原神游戏里的抽卡机制来讲解概率。他还做了王者荣耀主题的高等数学和线性代数教材。他的主张是：数学的核心是理解，教材应该给出具体的例子，而不是只给抽象的定义。</p></div>
+    <div class="card"><div class="top" style="background:var(--anon)"></div><h3>他参与了解读物理学成果的访谈</h3><p>他参与了一次解读访谈，解读对象是物理学博士「治愈」关于 Sean Carroll 大统一理论的工作，内容涉及在光锥上处理爱因斯坦方程的非线性项。这个成果的想法到底是不是 AI 提出来的，目前还有争议。</p></div>
+  </div>
+  <h3>附录：67 条投稿里，有 6 条讲的不是数学项目</h3>
+  <p>为了让统计口径完整，这里把这 6 条列出来。它们分别是：考研政治和光信台词，王者荣耀金标，王者荣耀攻略，一条祝福视频，原神版概率论（这一条偏向教育，和上一节有关），以及一条开头讲核能科普的串场视频。它们的 BV 号依次是：</p>
+  <p class="bvs"><span class="bv">BV1xRk9zWEDU</span><span class="bv">BV1D71Az4EdL</span><span class="bv">BV1n21EzXEid</span><span class="bv">BV1QhCMzKEzb</span><span class="bv">BV18vyjzbELJ</span><span class="bv">BV1HGCHzdEUL</span></p></div>
+  </details>
+  <details class="dive">
+    <summary>这一页历次更新修正了哪些日期、名称和验证状态，展开以后可以逐条查看</summary>
+    <div class="dive-body"><h2>这一页核对到了 2026 年 12 月 13 日上午 9 时 10 分，并新增了民间项目与大厂项目的对照</h2>
+    <p>这一页原来的材料来自哔哩哔哩用户「分析学爱好者」在 2026 年 11 月 11 日至 12 月 11 日发布的 67 条投稿的字幕，原来的汇总时间是 2026 年 12 月 11 日。上一版页面把材料核对到了 2026 年 12 月 13 日凌晨 0 时 30 分。公开报道写明，OpenAI 在中欧时间 2026 年 12 月 12 日 17 时 59 分把 12 篇研究手稿加入了公开数学仓库。换算成北京时间，这个时间是 2026 年 12 月 13 日凌晨 0 时 59 分。这个时间晚于上一版页面的核对截止时间，所以上一版页面没有这一项。上一轮补充把材料核对到了 2026 年 12 月 13 日上午，本次补充进一步核对到了 2026 年 12 月 13 日上午 9 时 10 分。</p>
+    <p>上一版页面写了 2026 年 12 月 12 日没有检索到已经得到独立确认的新突破。这一句话现在要改得更准确：OpenAI 在 2026 年 12 月 12 日新增了 12 篇宣称解决重大问题的手稿，这些手稿涉及 abc 猜想、扩展黎曼假设和 Schanuel 猜想等命题。现在需要把验证状态写得更分层：OpenAI 的扩展黎曼假设形式化证明已经通过公开记录的独立机器检查，但是机器检查通过不等于这批手稿已经完成人类同行评审，也不等于形式化陈述已经被证明准确对应手稿中的全部数学命题。所以这一页仍然把这件事写成时间线上的一个节点，同时把机器检查、定义对应和人类同行评审分开说明。路透社在 2026 年 12 月 12 日发表的综合报道仍然保留在页面里，那篇报道没有宣布新的定理，它总结了 2026 年 5 月至 11 月的主要事件，并且说明最强的数学人工智能工具仍然主要掌握在科技公司手里，大学研究者通常用不到这些没有公开的模型。</p>
+    <p>本次补充还加入了两条来自 Hacker News 的材料。Hacker News 是程序员和研究者分享链接并讨论技术新闻的网站。第一条材料把 OpenAI 已经公开的 Schanuel 猜想手稿带到了 Hacker News 的讨论区，这条材料本身不是一份新的数学证明。第二条材料指向麻省理工学院网站上的验证状态页面，这个页面记录了扩展黎曼假设形式化证明通过独立机器检查的结果。页面下面的对照部分会分别说明这两条材料能够证明什么、不能证明什么。</p>
+    <p>本次补充还新增了民间项目与大厂项目的对照部分。这一页所说的民间项目，是指主要由个人、大学研究者、独立研究者或者开放社区成员推进的项目。这一页所说的大厂项目，是指主要由大型科技公司内部团队推进、通常使用公司没有公开的内部模型、并且通常拥有远多于个人研究者的计算资源的项目。这个区分不是按成果真假划分的，因为民间项目和大厂项目都可能做出正确成果，也都可能提出后来被修正或者撤回的宣称。</p>
+    <p>这次补充还改变了页面上的几个计数。主线时间线原来有 15 个节点，现在有 16 个节点。按月份计数时，2026 年 12 月原来有 6 个节点，现在有 7 个节点。按主要参与者计数时，OpenAI 原来有 5 个节点，现在有 6 个节点。这次增加的 1 个节点是 OpenAI 在 2026 年 12 月 12 日新增 12 篇手稿这一件事，页面没有把 12 篇手稿分别算成 12 个时间线节点。</p>
+    <p>上一版更新还修正了几处日期、名称和验证状态，具体是下面这几件事：</p>
+    <ul>
+      <li>不变子空间问题的日期从 2026 年 12 月 3 日改成了 2026 年 12 月 2 日，因为《Quanta Magazine》在 2026 年 12 月 11 日发表的文章写明，Anthropic 是在 2026 年 12 月 2 日找到这个反例的。</li>
+      <li>四维光滑庞加莱猜想被宣称证伪的日期从 2026 年 12 月 5 日改成了 2026 年 12 月 4 日，因为同一篇报道写明 OpenAI 是在这一天公布六份手稿的。</li>
+      <li>奇点消解的宣布日期从 2026 年 12 月 7 日改成了 2026 年 12 月 6 日，因为报道写明普林斯顿大学的两位数学家是在这一天宣布收到匿名人士发来的代码的。</li>
+      <li>abc 猜想等八项结果的宣布日期从 2026 年 12 月 8 日改成了美国东部时间 2026 年 12 月 7 日傍晚，宣布者的姓名统一写成莱文特·阿尔珀格（英文原名是 Levent Alpöge），山东大学团队另一位作者的姓名统一写成李嘉旻。</li>
+      <li>abc 猜想等八项结果的验证状态改得更严格了，因为公开材料显示，宣布者公开的压缩包里只有定理陈述和表示证明缺失的占位词，没有可以被计算机检查的完整证明。</li>
+      <li>谷歌形式化论文项目的论文数量改成了带日期的快照数字，因为这个数量会随着项目方删除或更新条目而变化，不能把某一天的数字写成固定不变的最终数量。</li>
+    </ul>
+<div class="warnbox">
+    <p><b>在往下看之前，先把这件事的性质说清楚。</b>下面写到的多数「突破」，都是公司或者个人自己对外宣称的成果。有些成果只公布了用 Lean 写成的形式化证明代码，还没有走完学术界通常的同行评议流程，也就是还没有让一批同行专家按正式程序审完。所以，「有人宣称做到了」和「这件事已经被确认是真的」是两回事，这一页把这两件事分开写：每个事件都分别写明他们宣称做到了什么，以及到目前为止验证到了什么程度。</p>
+    <p>另外，UP 主本人对其中不少成果的态度是「大体可信，但是宣传有夸张成分」。他的解说里用了很多比喻和玩笑，比如「瘫坐眩晕」「低垂果实」「二向箔打击」「朝闻道」，这些都不是学术术语，这一页在引用这类说法时都会说明这是 UP 主的比喻。页面里带红色斜纹和红色虚线边框的内容，表示那是还没有得到证实的传闻。上一版更新还把几项成果的验证状态写得更严格了，因为公开材料显示，其中一些成果目前只有宣布者自己的宣称，还没有独立的检查结果。OpenAI 在 2026 年 12 月 12 日新增的 12 篇手稿也需要分层看待：扩展黎曼假设的形式化证明已经通过公开记录的独立机器检查，但是机器检查确认的是 OpenAI 写出的形式化陈述，数学家仍然需要审查自定义定义是否准确对应手稿宣称的命题，这批手稿也还没有完成人类同行评审。请你自己判断每一条的可信程度，不要把任何一条直接读成已经确定的事实。</p>
+  </div>
+<p class="src">这一页原来的资料来源是哔哩哔哩用户「分析学爱好者」（mid 441167301）在 2026 年 11 月 11 日到 12 月 11 日之间发布的 67 条投稿的字幕，原来的汇总时间是 2026 年 12 月 11 日。上一版更新核对了 2026 年 12 月 12 日公开出现的报道，核对到的时间是 2026 年 12 月 13 日凌晨 0 时 30 分。上一轮补充核对到了 2026 年 12 月 13 日上午，补上了 OpenAI 在中欧时间 2026 年 12 月 12 日 17 时 59 分新增的 12 篇手稿。本次补充核对到了 2026 年 12 月 13 日上午 9 时 10 分，补上了 Hacker News 转发的 Schanuel 猜想手稿链接和麻省理工学院网站上的扩展黎曼假设验证页面，并新增了民间项目与大厂项目的对照。原来文中写的日期是视频口播里给出的日期，修正过的日期会在对应位置说明修正的依据。文中的 BV 号是哔哩哔哩视频的编号，这里只把编号写成文字，没有做成链接，每组编号旁边都用完整的话说明了这些编号对应的是讲哪一类事情的视频。</p></div>
+  </details>
+</section>
+
+<section id="missing">
+  <div class="sec-head"><span class="no">第七部分</span>
+    <h2>截至 2026 年 12 月 13 日上午 9 时 10 分，这一页还缺少下面这些材料</h2>
+    <p>下面每一行单独写明一项缺少的材料。每一行先写明缺少什么材料，再写明这项材料为什么重要。在这些材料出现之前，页面不会把相关内容写成已经核实过的信息。</p>
+  </div>
+  <div class="rows dashed"><ul>
+      <li>数学家对扩展黎曼假设、Hecke L 函数和 Artin L 函数自定义定义的审查结果现在还没有出现。这一项材料重要，是因为独立机器检查确认的是 OpenAI 写出的形式化陈述，读者还需要知道这些自定义定义是否与通常数学定义一致。等审查结果出现之后，这一页才能判断机器检查通过在多大程度上支持手稿宣称的扩展黎曼假设。</li>
+      <li>abc 猜想和 Schanuel 猜想的形式化陈述与手稿命题是否对应的独立审查记录现在还没有出现。这一项材料重要，是因为模块能够被 Lean 内核接受，并不自动说明形式化陈述准确表达了手稿中的 abc 猜想或者 Schanuel 猜想。等独立审查记录出现之后，这一页才能改写这两项结果的验证状态。</li>
+      <li>OpenAI 在 2026 年 12 月 12 日新增的 12 篇手稿的人类同行评审结果现在还没有出现。这一项材料重要，是因为机器检查不能代替同一领域专家阅读论证、检查定义和判断证明是否真正解决手稿宣称的问题。等人类同行评审结果出现之后，这一页才能把相应结论写成得到过专家审查。</li>
+      <li>abc 猜想等八项结果的完整证明现在还没有公开。公开材料里只有 41 个定理陈述和表示证明缺失的占位词，所以这八项结果目前只能写成宣布者的宣称。等完整证明公开并且有人独立检查之后，这一页才能改写它们的验证状态。</li>
+      <li>黎曼猜想的人类可读完整证明现在还没有出现。机器已经检查了代码，但是数学家还没有得到一篇可以从头读到尾的完整自然语言证明。等这样的证明出现之后，人类理解这一层才能写成已经完成。</li>
+      <li>克莱数学研究所对奖金归属的正式决定现在还没有作出。该研究所的规则要求解答发表在得到承认的期刊上，要求发表后至少经过两年，还要求解答得到数学界的广泛接受。等研究所作出正式决定之后，这一页才能写奖金发给了谁。</li>
+      <li>谷歌对称 q 稳定性猜想那套约 17.8 亿行代码的独立重跑结果现在还没有出现。作者团队自己完成了 30 次分段检查，但是团队之外的人还没有完整重跑这套证明。等独立重跑完成之后，这项结果才能写成得到过独立检查。</li>
+      <li>谷歌形式化论文项目中翻译是否准确的人工审查结果现在还没有出现。Lean 证明可以通过计算机检查，并不自动证明 Lean 陈述准确翻译了原论文。等有人逐篇核对翻译之后，才能判断那 1109 篇带有「关键结论被证伪」说明的论文到底是原论文有问题，还是翻译出了问题。</li>
+      <li>密码学弱点到底影响哪一种算法的官方说明现在还没有出现。OpenAI 和 Anthropic 在联合声明中没有公布受影响的算法名称，政府机构也没有确认 P-256 就是受影响的算法。等官方说明出现之后，这一页才能把受影响的系统写成确定的事实。</li>
+      <li>附加谱假设的后续进展仍然值得跟踪。哥德巴赫猜想还差这一个条件，后续分析还指出其中一种谱假设在若干具体数值情形下已经被计算指出不成立。这个条件最后如何收场，决定了哥德巴赫猜想能不能从条件性证明变成无条件证明。</li>
+      <li>「克拉迪-卡陶」这个猜想的原始名称还没有核对。原文猜测它可能是 Crandall–Cartwright，但还没有确认。名称核对清楚之后，读者才能用原始名称去查这个猜想的文献。</li>
+      <li>BV 号和视频发布时间的对照表现在还没有。BV 号是哔哩哔哩视频的编号。有了对照表，就可以把每条投稿和它的发布时间对应起来，核对事件日期的来源。</li>
+      <li>2026 年 12 月 13 日上午 9 时 10 分之后出现的新成果还没有写进来。补充新成果的时候，要沿用同样的写法：把他们宣称做到了什么、和验证到了什么程度，分开写。</li>
+      <li>你自己的判断也可以写进来，比如哪几项成果你相信，哪几项你还有怀疑，以及你怀疑的理由。把判断和理由写在一起，以后回看时能看出判断是在什么材料基础上作出的。</li>
+    </ul></div>
+  <p class="note" style="margin-top:14px">补充新材料的时候请守住一条原则。新条目也要把宣称的进展和验证或认可的状态分开写。还没有得到证实的传闻，继续用红色斜纹和红色虚线边框标出来，让读者一眼就能分辨。</p>
+
+  <h3>下面逐条列出这一页使用的公开来源，每一行都写明这个来源支持页面中的哪一句话</h3>
+  <div class="rows"><ul class="srclist">
+    <li>OpenAI 数学仓库的历史记录，支持 OpenAI 在 2026 年 12 月 12 日新增 12 篇手稿的说法，支持 12 篇手稿分成三个研究家族的说法，也支持扩展黎曼假设包含普通黎曼猜想这一特殊情形的说法，也支持过去有手稿因为符号错误被撤回、也有手稿在公开后被修正的说法。网址是 <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026">https://github.com/openai/math/blob/main/history.md#december-12-2026</a></li>
+    <li>一篇公开统计文章，支持 OpenAI 在中欧时间 2026 年 12 月 12 日 17 时 59 分新增手稿的说法，支持这批材料有 1249 页手稿和约 445 万行新增 Lean 代码的统计，也支持 12 篇手稿中有 8 篇的主要结果出现在 Lean 覆盖范围说明中的统计。网址是 <a href="https://i10x.ai/news/openai-riemann-hypothesis-abc-conjecture-schanuel-proofs-lean-check">https://i10x.ai/news/openai-riemann-hypothesis-abc-conjecture-schanuel-proofs-lean-check</a></li>
+    <li>一篇公开分析文章，支持这些结果来自未公开内部模型的说法，也支持 Lean 覆盖范围仍需逐条核对的说法。这篇文章不能用来否定后来公开的扩展黎曼假设独立机器检查记录。网址是 <a href="https://www.zeniteq.com/news/openai-posts-12-unverified-math-proof-manuscripts-xolaow">https://www.zeniteq.com/news/openai-posts-12-unverified-math-proof-manuscripts-xolaow</a></li>
+    <li>一篇公开仓库分析文章，支持约 42% 是整个仓库顶线结论的形式化比例这一说法，支持这个比例在 2026 年 10 月 7 日对应 719 个顶线结果中的 300 个这一说法，也支持没有形式化的结果可能存在问题这一提醒。网址是 <a href="https://tech-insider.org/openai-math-papers-lean-verification-42-percent-2026/">https://tech-insider.org/openai-math-papers-lean-verification-42-percent-2026/</a></li>
+    <li>《Quanta Magazine》在 2026 年 12 月 11 日发表的文章，支持不变子空间、四维光滑庞加莱猜想、奇点消解和 abc 猜想宣布日期的修正。网址是 <a href="https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/">https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/</a></li>
+    <li>路透社在 2026 年 12 月 12 日发表的文章，支持最新状态的说明，支持大学研究者用不到最强模型的说明，也支持受访数学家观点的说明。网址是 <a href="https://www.reuters.com/business/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-2026-12-12/">https://www.reuters.com/business/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-2026-12-12/</a></li>
+    <li>路透社在 2026 年 12 月 11 日发表的文章，支持 GPT-6.3 Astra 发布的说明，也支持 OpenAI 管理人员关于加密风险的说明。网址是 <a href="https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/">https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/</a></li>
+    <li>滑铁卢大学 Michael Rubinstein 的页面，支持 41 个 Lean 文件只有定理陈述和 sorry 占位词的说明。网址是 <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/#sec-V">https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/#sec-V</a></li>
+    <li>伦敦国王学院的新闻页面，支持纳维-斯托克斯方程人类阅读版证明与 Lean 版本不一致的说明。网址是 <a href="https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question">https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question</a></li>
+    <li>一篇公开统计文章，支持谷歌 Formal Papers 项目在 2026 年 12 月 9 日的目录数量为 24807 篇的说明，也支持翻译准确性没有得到验证的说明。网址是 <a href="https://teczpert.com/deepmind-lean-math-formalizations/">https://teczpert.com/deepmind-lean-math-formalizations/</a></li>
+    <li>一篇公开分析文章，支持对称 q 稳定性猜想的准确代码行数、文件数量、作者团队检查次数和独立重跑尚未完成的说明。网址是 <a href="https://vibemathlab.com/news/q-stability-conjecture-lean-google-gemini-billion-lines-2026-12">https://vibemathlab.com/news/q-stability-conjecture-lean-google-gemini-billion-lines-2026-12</a></li>
+    <li>一篇公开安全行业文章，支持 OpenAI 和 Anthropic 在 2026 年 12 月 5 日发表联合声明的说明，支持两家公司把迁移时间提前到 2027 年上半年的说明，也支持 P-256 尚未得到官方确认的说明。网址是 <a href="https://www.sysdig.com/blog/pqc-migration-find-your-256-bit-elliptic-curves-before-march-2027">https://www.sysdig.com/blog/pqc-migration-find-your-256-bit-elliptic-curves-before-march-2027</a></li>
+    <li>一篇公开后续分析，支持哥德巴赫猜想附加谱假设仍然困难的说明。网址是 <a href="https://hexagonmath.org/2611.00966v1">https://hexagonmath.org/2611.00966v1</a></li>
+    <li>2026 年 12 月 2 日公开的一篇预印本，支持指数改进到 1.745928 这一宣称。网址是 <a href="https://arxiv.org/html/2612.04863">https://arxiv.org/html/2612.04863</a></li>
+    <li>用户给出的 Schanuel 猜想手稿链接，支持 OpenAI 已经公开 Schanuel 猜想手稿的说法。网址是 <a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf</a></li>
+    <li>用户给出的麻省理工学院验证页面，支持扩展黎曼假设形式化证明的模块数量、代码行数、沙箱构建结果、公理检查结果和全部检查通过的说法，也支持形式化陈述是否对应手稿命题仍是单独问题的说法。网址是 <a href="https://math.mit.edu/~drew/erh/">https://math.mit.edu/~drew/erh/</a></li>
+    <li>《Scientific American》的报道，支持 Hector Pasten 对 Schanuel 猜想证明的公开评价。网址是 <a href="https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/">https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/</a></li>
+    <li>2026 年 12 月 13 日的公开核查文章，支持 Michael Rubinstein 和 Andrew Sutherland 分别完成独立机器检查的说法，支持机器检查不能代替人类同行评审的说法，也支持 abc 猜想独立检查记录尚未找到的说法。网址是 <a href="https://theindependentai.com/hype-or-fact/openai-12-maths-manuscripts-riemann-abc-claim">https://theindependentai.com/hype-or-fact/openai-12-maths-manuscripts-riemann-abc-claim</a></li>
+  </ul></div>
+  <details class="dive" style="margin-top:22px">
+    <summary>这一页的统计口径和原始数据文件位置，展开以后可以查看完整说明</summary>
+    <div class="dive-body"><p><b>这一页的资料来源和统计口径。</b>这一页原来的材料根据哔哩哔哩用户「分析学爱好者」（mid 441167301）在 2026 年 11 月 11 日到 12 月 11 日之间发布的 67 条投稿的字幕整理而成，原来的汇总时间是 2026 年 12 月 11 日。上一版更新核对了 2026 年 12 月 12 日公开出现的报道，核对到的时间是 2026 年 12 月 13 日凌晨 0 时 30 分。上一轮补充核对到了 2026 年 12 月 13 日上午，补上了 OpenAI 在中欧时间 2026 年 12 月 12 日 17 时 59 分新增的 12 篇手稿。本次补充核对到了 2026 年 12 月 13 日上午 9 时 10 分，补上了 Hacker News 转发的 Schanuel 猜想手稿链接、麻省理工学院网站上的扩展黎曼假设验证页面，以及民间项目与大厂项目的对照。原来文中写的日期是视频口播里给出的日期，修正过的日期在对应位置说明了修正依据。文中多数成果是公司或者个人自己宣称的，有些只公布了 Lean 形式化证明代码，还没有走完传统的同行评议流程。所以这一页不把任何一项成果写成已经完全确定的事实。文中的计数，包括按月份的 1、1、1、2、4、7 和按参与者的 7、6、1、1、1，都只统计时间线里的 16 个事件。这 16 个事件里，前 15 个事件来自原文的主线表，最后 1 个事件是本次补充增加的 OpenAI 新增 12 篇手稿这件事。这次增加的 1 个节点是新增手稿这一件事，而不是把 12 篇手稿分别算成 12 个时间线节点。截至 2026 年 12 月 13 日上午 9 时 10 分，扩展黎曼假设的形式化证明已经通过公开记录的独立机器检查，但是这批手稿还没有完成人类同行评审，自定义定义和形式化陈述对应关系也还需要数学家审查。</p>
+  
+  
+  <p>原始数据文件保存在本机的抓取目录里，下面按文件名列出，本地目录已经隐去：<br>
+  <span class="mono">&lt;本地目录&gt;/_最近一个月投稿.json</span><br>
+  <span class="mono">&lt;本地目录&gt;/字幕抓取结果.json</span><br>
+  <span class="mono">&lt;本地目录&gt;/文字版/</span>（这个文件夹里有 67 个 txt 文件）<br>
+  <span class="mono">&lt;本地目录&gt;/_口播稿合集.md</span>（这是去掉时间戳之后的口播稿合集，一共 12.9 万字）</p></div>
+  </details>
+</section>
+
+</main>
+<footer><div class="wrap">
+  <p>这一页原来的材料根据哔哩哔哩用户「分析学爱好者」在 2026 年 11 月 11 日到 12 月 11 日之间发布的 67 条投稿的字幕整理而成。这一页后来核对了公开报道，核对到的时间是 2026 年 12 月 13 日上午 9 时 10 分。这一页统计了 16 个主线事件，其中 2026 年 12 月有 7 个事件，OpenAI 主导了 6 个事件。文中多数成果是公司或者个人自己宣称的，所以这一页不把任何一项成果写成已经完全确定的事实。</p>
+</div></footer>
+
+<script>
+var NODES=[
+ {date:"2026-05-20",title:"单位距离猜想被宣称解决",who:"主要参与者是 OpenAI，使用的是他们内部的推理模型",actor:"openai",field:"离散几何",cats:["big"],catnote:"这个事件主要属于大厂项目，因为成果由 OpenAI 的内部推理模型生成并由 OpenAI 对外公布。",
+  claim:"OpenAI 宣称，他们的内部推理模型解决了单位距离猜想。这是 Erdős 提出的一个离散几何问题，大意是：在平面上放 n 个点，这 n 个点之间最多能有多少对点的距离恰好等于 1。UP 主认为，这是 AI 做出的第一个达到菲尔兹奖水平的成果。他们用的方法是把代数数论的方法迁移到离散几何问题上，也就是把一个领域的方法搬到另一个领域使用。",
+  verify:"原文只提到 UP 主引用了奇诺尔曼对这件事的评价，没有交代这个证明后来被验证到了什么程度。所以目前只能确认「OpenAI 宣称解决了」，不能确认验证的进展。",bvs:[]},
+ {date:"2026-08 底",title:"六维球面辅结构被宣称解决",who:"主要参与者是 Anthropic 的莱文特·阿尔珀格",actor:"anthropic",field:"拓扑学",cats:["big"],catnote:"这个事件主要属于大厂项目，因为主要参与者是 Anthropic 的公司数学家莱文特·阿尔珀格。",
+  claim:"Anthropic 的莱文特·阿尔珀格宣称解决了六维球面辅结构的问题。UP 主认为，这是第一个用人机协作方式做出的、达到菲尔兹奖水平的成果。原文没有解释这个问题的数学内容，只交代了它的地位和完成方式，所以这里也不补充猜测。",
+  verify:"这个结果后来由 OpenAI 用形式化的方法确认了。也就是说，一家公司做出的成果，被另一家公司用计算机检查的方式验证了一遍。",bvs:[]},
+ {date:"2026-09-09",title:"纳维-斯托克斯方程的 C、D 两个版本被宣称解决",who:"主要参与者是 OpenAI",actor:"openai",field:"偏微分方程",cats:["big"],catnote:"这个事件主要属于大厂项目，因为 OpenAI 的内部推理模型生成了主要结果，OpenAI 随后对外公布了这项宣称。",
+  claim:"OpenAI 官方宣布，他们的内部推理模型攻克了纳维-斯托克斯方程。这个方程描述的是黏性流体的运动，它的解是否存在、是否光滑，是千禧年难题之一。需要注意的是，OpenAI 这次解决的只是 C 和 D 两个较小的版本，这两个版本带有外力项，被认为是不太自然的版本。A 和 B 两个主要版本当时还没有解决。",
+  verify:"OpenAI 宣称这个证明通过了形式化验证，也就是证明被写成了计算机能逐行检查的代码，并且检查通过了。后来出现了质疑：伦敦国王学院和剑桥大学的数学家在 2026 年 10 月公开了一篇预印本，指出 OpenAI 写给人类阅读的证明和写给计算机检查的 Lean 版本在若干地方并不完全一致。这项质疑没有证明 OpenAI 的结论是错误的，它说明的是另一件事：计算机确认 Lean 版本逻辑自洽，并不自动证明 Lean 版本准确表达了人类阅读版的证明。所以人类阅读版的证明仍然需要独立检查。克莱数学研究所也没有确认这个结果已经解决了千禧年大奖难题。",bvs:["BV1JssQ65ESK","BV17dsa6HEN8"]},
+ {date:"2026-10-07",title:"OpenAI 在 GitHub 上一次公布了 722 篇数学论文",who:"主要参与者是 OpenAI",actor:"openai",field:"批量公布成果",cats:["big"],catnote:"这个事件主要属于大厂项目，因为 OpenAI 一次批量公布了 722 篇论文，外部数学界只能在公布之后逐篇审查。",
+  claim:"OpenAI 把 372 类、共 722 篇数学论文直接发布到了 GitHub 上，没有先投给学术期刊。UP 主把这种做法形容为「数学战略核轰炸」，他的意思是公布的数量太大、太突然，数学界来不及逐篇处理。他还开玩笑说 GitHub 成了「数学顶刊」，因为重要的数学成果开始直接发在 GitHub 上，而不是发在顶级期刊上。",
+  verify:"这 722 篇论文是批量发布的，没有走传统的同行评议流程。后来 VP≠VNP 等成果引用了这批论文，说明其中至少有一部分被其他研究者实际使用了。但是这不等于 722 篇全部都正确。",bvs:[]},
+ {date:"2026-10-27",title:"OpenAI 同一天公布了三个成果",who:"主要参与者是 OpenAI",actor:"openai",field:"调和分析、复杂度理论和物理学",cats:["big"],catnote:"这个事件主要属于大厂项目，因为三个成果都由 OpenAI 在同一天集中公布。",
+  claim:"OpenAI 在这一天公布了三个成果。第一个是全维度局部光滑性猜想，UP 主说这个结果一举解决了调和分析领域的四大猜想，相当于把陶哲轩研究方向的根基问题解决了。他们用的工具和张量、四元数有关。第二个是推翻了指数时间假设 ETH，这个假设的大意是某些问题必然需要指数级时间才能解决。第三个是关于 QCD 和标准模型的成果，QCD 是描述强相互作用的量子色动力学。",
+  verify:"按照 UP 主的说法，其中一部分成果经过了物理学家团队的检验。原文没有逐项交代每个成果分别验证到了什么程度，所以这里只能写到这一步。",bvs:[]},
+ {date:"2026-11-13",title:"哥德巴赫猜想得到了一个有条件的证明",who:"主要参与者是山东大学的刘建亚院士和李嘉旻",actor:"uni",field:"数论",cats:["uni"],catnote:"这个事件主要属于大学项目，因为主要参与者是山东大学的刘建亚和李嘉旻，论文责任可以归到明确的作者姓名之下。",
+  claim:"山东大学团队在 2026 年 11 月 13 日公开了刘建亚和李嘉旻的条件性证明。所谓条件性证明，意思是他们证明的是：如果两种附加谱假设中的任意一种成立，并且广义黎曼猜想也成立，那么哥德巴赫猜想就成立。这个结果不能写成哥德巴赫猜想已经被无条件证明。哥德巴赫猜想说的是每个大于 2 的偶数都可以写成两个质数之和。他们用的工具是四元数上的函数论，这和 OpenAI 攻克全维度局部光滑性猜想时用的工具属于同一类。论文里没有声明使用 AI。",
+  verify:"他们宣称这个证明通过了形式化验证，可信度是 99.99%。UP 主看过之后认为，这篇论文手工推导的痕迹很重，看起来不像 AI 写出来的。需要注意的是，这是一个有条件的证明：在两个条件都满足之前，不能说哥德巴赫猜想已经被证明了。",bvs:["BV1cFsj6yENL","BV139sW6DEGZ","BV1X813znE5A","BV1Q4CbzbEA3","BV1Zj1uzHEwp","BV1ohCqzZECC"]},
+ {date:"2026-11-20",title:"黎曼猜想和广义黎曼猜想被宣称证明",who:"主要参与者是 Anthropic 的莱文特·阿尔珀格（英文原名是 Levent Alpöge），他使用了 Claude 辅助",actor:"anthropic",field:"数论",cats:["big", "verify"],catnote:"这个事件的主要成果属于大厂项目，因为莱文特·阿尔珀格是 Anthropic 的公司数学家并且使用了 Claude 辅助；这个事件同时包含公司之外的独立验证工作，因为 Andrew Sutherland 等人在公司之外检查了形式化证明。",turning:true,
+  claim:"Anthropic 的公司数学家莱文特·阿尔珀格宣称，他在 Claude 的辅助下，用人机协作的方式证明了黎曼猜想。他在 2026 年 11 月 20 日公开了约 1700 万行用 Lean 写成的形式化证明代码。Lean 是一种让计算机逐行检查证明步骤的证明助手。他一开始说自然语言版的证明有 25 万页，后来承认这句话是开玩笑的。同一天，莱文特·阿尔珀格还和合作者 Bantaymaster 宣称解决了纳维-斯托克斯方程的 A、B 两个主要版本，也就是说同一天里有两个千禧年难题都有了宣称的结果。",
+  verify:"验证要分三层看。第一层是机器检查：Lean 形式化研究组织和 Mathlib 倡议在 2026 年 11 月 21 日发表联合声明，表示他们确认这份代码证明的正是 Mathlib 中已经审定的黎曼猜想陈述，并且表示他们对证明的正确性有完全信心；菲尔兹奖得主梅纳德表示可信度在 98% 到 99% 之间；麻省理工学院的 Andrew Sutherland 检查后发现，这个证明同时也证明了广义黎曼猜想。第二层是人类理解：2026 年 12 月 8 日至 12 月 10 日的公开报道仍然写明，数学家还没有得到一篇可以从头读到尾的完整自然语言证明，机器检查过代码并不自动等于人类数学家已经理解证明为什么成立。第三层是奖金和正式承认：克莱数学研究所没有宣布黎曼猜想已经被正式解决，100 万美元奖金还没有发放。详细的经过写在下面「黎曼猜想这件事的详细经过」一节里。",bvs:["BV1RnWU6xEep","BV1BeyszwEty","BV1DjybzFEed","BV1wcyYzoEjA","BV1TvyvzGETx","BV154ytzeEQd","BV1uM1QzZEPU","BV1NvyYzeEbW","BV1bByDzsEqz","BV1Jy1NzmEh1","BV1EN1tzkE9L","BV1gZ1WzDEFB","BV1QhyUzHE5s","BV1W717z9E6q","BV13K1QzFEKG","BV148yHzMESR","BV1o6yLzKEWF","BV1fPCVzFEvy","BV1NgyXzpEQa","BV18Ny3zyEm9"]},
+ {date:"2026-11-24",title:"VP 不等于 VNP 被宣称证明",who:"Anthropic 先公布，OpenAI 在 5 小时之后也公布了同样的结论",actor:"anthropic",field:"复杂度理论",cats:["big"],catnote:"这个事件主要属于大厂项目，因为 Anthropic 和 OpenAI 先后公布了同一结论，两家公司都是大型科技公司。",
+  claim:"Anthropic 公布论文，宣称证明了在任意域上 VP 都不等于 VNP。VP 和 VNP 是 P 和 NP 在代数计算模型下的对应概念，所以这个结论可以看作 P 不等于 NP 的代数版本。但是这两个结论不能互相推出。这篇论文的署名作者是 Claude，并且引用了 OpenAI 在 10 月 7 日公布的那 722 篇论文。5 小时之后，OpenAI 独立公布了同样的结论，并表示他们在 11 月 6 日就已经得到这个结果了。",
+  verify:"Anthropic 和 OpenAI 双方都宣称可信度是 99.99%。原文没有交代是否有第三方独立验证过这个结果。",bvs:["BV1szyGzgEpt","BV1zKydzQERZ","BV1cY1czzEXB","BV1a3yBzsEPv","BV1MbCLzDEAc"]},
+ {date:"2026-11-25",title:"黎曼猜想的证明被大幅压缩",who:"Anthropic 的研究员 Luke Sernau 和同事在这一天公开了较短的版本，多位人类数学家也先后参与了压缩工作",actor:"anthropic",field:"形式化证明",cats:["big", "uni"],catnote:"这个事件主要属于大厂项目的后续压缩工作，因为 Anthropic 的研究员先公开了较短版本；这个事件同时包含大学数学家和独立数学家参与的人类理解工作，因为多位数学家随后接力写出了自然语言版本。",
+  claim:"黎曼猜想的原始证明有约 1700 万行代码，计算机能检查，但人没有办法读。Anthropic 的研究员 Luke Sernau 和同事在 2026 年 11 月 25 日公开了较短的版本。不同公开材料记录的行数不一样：一些材料把可读版写成约 30 万行，把紧凑版写成约 7.6 万行；另一些材料把可读版写成 477124 行，把紧凑版写成 112827 行。这两组数字记录的可能是不同版本，也可能是不同的统计口径，所以不能把其中一组写成唯一准确的最终数字。与此同时，多位人类数学家接力把自然语言版本从 1200 页压缩到了 76 页，但是截至 2026 年 12 月 13 日上午，数学家仍然没有得到一篇可以从头读到尾的完整自然语言证明。",
+  verify:"压缩本身不是验证。UP 主的看法是，证明能被压缩到人能读懂的程度，说明「理解这个证明」这一步正在被 AI 自己完成。这是 UP 主的观点，不是验证结论。",bvs:[]},
+ {date:"2026-12-01",title:"Anthropic 正式公布了四篇格密码论文",who:"主要参与者是 Anthropic",actor:"anthropic",field:"密码学",cats:["big"],catnote:"这个事件主要属于大厂项目，因为四篇格密码论文由 Anthropic 正式公布。",
+  claim:"Anthropic 正式公布了四篇关于格密码的论文。格密码是被认为能够抵抗量子计算机攻击的后量子密码的主要候选。在此之前曾经有传言说 AI 证明了大数质因数分解可以在多项式时间内完成，这会动摇 RSA 加密的安全性。后来密码学家 Nadim Kobeissi 拿到成果副本后澄清说，这个结果和 RSA 没有关系，它是格密码方面的成果。",
+  verify:"Anthropic 宣称这些成果不影响现有的加密系统。一个由 21 位顶尖密码学家组成的审查组要求，各个实验室应该和密码学界合作，一起评估这些成果的影响。",bvs:["BV1VNCTzNENd","BV1pJkkzUEkp","BV1cV1ezaEzM","BV1s11RzFEem","BV1gwk6zpELT"]},
+ {date:"2026-12-02",title:"不变子空间问题被一个反例解决",who:"主要参与者是 Anthropic，论文由 Claude 给出反例",actor:"anthropic",field:"泛函分析",cats:["big"],catnote:"这个事件主要属于大厂项目，因为反例由 Anthropic 的 Claude 给出并由 Anthropic 对外公布。",
+  claim:"《Quanta Magazine》在 2026 年 12 月 11 日发表的文章写明，Anthropic 在 2026 年 12 月 2 日找到了不变子空间问题的一个反例。这个反例写在一篇只有 5 页的论文里，论文由 Claude 给出反例。这个问题问的是：在无限维可分希尔伯特空间上，每一个有界线性算子是不是都必然有一个非平凡的不变子空间。反例说明答案是否定的。这个问题已经悬置了上百年。这个结果建立在 OpenAI 那 722 篇论文中关于超不变子空间问题的工作基础之上。",
+  verify:"这篇论文宣称已经通过了形式化验证。陶哲轩在 AI 的辅助下用 1 小时读完了这篇论文。原文没有交代是否有其他人独立验证过。",bvs:["BV1gwk6zpELT","BV1njk4zvEp6","BV1BkCFzdEjj","BV15pk1zVEVA"]},
+ {date:"2026-12-04",title:"四维光滑庞加莱猜想被宣称证伪",who:"主要参与者是 OpenAI，OpenAI 在这一天公布了六份手稿",actor:"openai",field:"拓扑学",cats:["big"],catnote:"这个事件主要属于大厂项目，因为六份手稿由 OpenAI 集中公布。",
+  claim:"《Quanta Magazine》的报道写明，OpenAI 在 2026 年 12 月 4 日公布了六份手稿，宣称构造出了四维怪球，从而证伪了四维光滑庞加莱猜想。三维版本的庞加莱猜想是千禧年难题里唯一一个由人类数学家解决的，解决者是佩雷尔曼。UP 主评价说，这个四维版本的结果达到了千禧年难题的级别，而且是一个位置比较高、之前一直没有人够得着的成果。",
+  verify:"这些手稿在报道发表时还没有完成同行评审，也还没有得到独立专家的完整确认。其中一部分构造已经写成了 Lean 形式化证明，但是局部写成形式化证明，不能读成整个结论已经得到确认。所以目前只能确认 OpenAI 宣称证伪了这个猜想。",bvs:[]},
+ {date:"2026-12-06",title:"奇点消解和半稳定约化被宣称解决",who:"普林斯顿大学的 János Kollár 和 Bhargav Bhatt 在这一天宣布，一位匿名人士向他们发送了 450 万行 Lean 代码",actor:"anon",field:"代数几何",cats:["anon", "verify"],catnote:"这个事件主要属于身份没有公开的个人项目，因为代码作者没有公开姓名；这个事件同时包含大学数学家的检查工作，因为普林斯顿大学的 János Kollár 和 Bhargav Bhatt 编译并公开了这份代码。",
+  claim:"《Quanta Magazine》的报道写明，普林斯顿大学的 János Kollár 和 Bhargav Bhatt 在 2026 年 12 月 6 日宣布，一位匿名人士向他们发送了 450 万行 Lean 代码，宣称证明了正特征和混合特征下任意维的奇点消解和半稳定约化。奇点消解大意是把带有奇点的几何对象处理成光滑的对象。两位数学家花了两天时间编译这些代码，然后公开了结果和一篇由大语言模型写成的解释性论文。Kollár 和 Bhatt 知道匿名人士是谁，但是他们按照对方的要求没有公开姓名。数学家广中平佑在 1964 年证明了特征零的版本，并因此获得了菲尔兹奖；他一生都想把这个结果推广到其他特征，但没有成功，他已于 2026 年 3 月去世。UP 主把这项成果列为接近千禧年难题级别的成果。",
+  verify:"两位数学家花了两天时间编译这些代码，代码编译通过，说明计算机检查下来这份形式化证明在形式上是成立的。他们还公开了一篇由大语言模型写成的解释性论文，帮助人理解这份代码在做什么。",bvs:[]},
+ {date:"2026-12-07",title:"abc 猜想等八项结果被宣称解决",who:"主要参与者是莱文特·阿尔珀格和一位匿名同事，他在美国东部时间这一天傍晚宣布了这些结果",actor:"anthropic",field:"数论和代数几何",cats:["big"],catnote:"这个事件主要属于大厂项目，因为主要宣布者莱文特·阿尔珀格是 Anthropic 的公司数学家，并且他说自己和一位匿名同事大量使用了 Claude。",
+  claim:"莱文特·阿尔珀格在美国东部时间 2026 年 12 月 7 日傍晚宣布，他和一位匿名同事大量使用 Claude，得到了 abc 猜想等八项结果。他说证明会在以后公开，他所说的关键新定义也没有公开。UP 主把这件事形容为「AI 打破了人类知识的凸包」，他的意思是：这次 AI 不是在已有工具的范围内组合，而是创造了新的定义，超出了人类已有知识的范围。原文没有展开这八项结果各自的内容。",
+  verify:"这一项的验证状态必须写得严格。阿尔珀格公开的压缩包里有 41 个 Lean 文件，总计 7424 行代码。每一个文件都写出了一个定理陈述，但是每一个证明的位置都写着 Lean 的占位词 sorry。sorry 的意思是作者暂时没有提供证明，Lean 只是记录这里有一个明确的缺口。所以这个公开压缩包里有 41 个定理陈述，但是有 0 个可以被计算机检查的完整证明。滑铁卢大学的 Michael Rubinstein 已经把这 41 个文件翻译成普通数学记号供人阅读，但是翻译工作本身没有证明这些定理。截至 2026 年 12 月 13 日上午，abc 猜想等八项结果仍然是宣布者提出的宣称，还没有得到独立确认。",bvs:[]},
+ {date:"2026-12-11",title:"谷歌宣布对称 q 稳定性猜想的结果，形式化论文项目的数量也在变化",who:"主要参与者是谷歌，谷歌研究团队在这一天公开宣布了对称 q 稳定性猜想的结果",actor:"google",field:"形式化基础设施",cats:["big"],catnote:"这个事件主要属于大厂项目，因为对称 q 稳定性猜想的结果和形式化论文项目都由谷歌团队推进和公布。",
+  claim:"这一天有两件和谷歌有关的事情，要分开写。第一件是对称 q 稳定性猜想：南开大学的于磊提出了这个猜想，它研究的是当一个只输出 0 或 1 的平衡规则受到随机噪声干扰时，哪一种规则最能保持原来的信息。谷歌研究团队的 Adel Javanmard、Vahab Mirrokni 和 David P. Woodruff 在 2026 年 12 月 7 日公开预印本，宣称他们证明了参数 q 在二分之一到 9 之间时，复制单个输入比特的规则是最优规则。预印本是作者在期刊同行评审完成之前公开的论文版本。配套的 Lean 代码在 2026 年 12 月 9 日公开，谷歌研究团队在 2026 年 12 月 11 日公开宣布了这个结果。这套代码有 1781952636 行，分布在 656221 个文件中，未压缩大小约为 169.7 吉字节，其中绝大部分是机器生成的数值证书，也就是计算机可以逐项检查的小计算记录，真正供人阅读的核心证明代码约为 138380 行。第二件是谷歌 DeepMind 的 Formal Papers 项目，也就是把已有论文翻译成形式化代码的项目：这个项目在 2026 年 12 月 2 日至 12 月 6 日之间陆续出现在 GitHub 上，GitHub 是程序员公开存放和协作修改代码的网站。2026 年 12 月 5 日的一次统计数到了 27939 篇论文，谷歌 DeepMind 自己在 2026 年 12 月 9 日更新的目录列出了 24807 篇论文。论文数量会因为项目方删除或更新条目而变化，所以不能把 28000 篇写成固定不变的最终数量。",
+  verify:"对称 q 稳定性猜想这套代码，作者团队自己完成了 30 次分段检查。但是 2026 年 12 月 9 日至 12 月 11 日的公开材料仍然写明，团队之外的人还没有完整重跑这套证明，论文也还没有完成同行评审，所以作者团队自己的检查不能写成独立确认。形式化论文项目这边，Lean 证明可以通过计算机检查，并不自动证明 Lean 陈述准确翻译了原论文。谷歌 DeepMind 自己的说明提醒读者，人工智能生成的形式化内容预计会包含错误。这些条目由人工智能代理审查，原论文作者没有被联系确认。2026 年 12 月 5 日的统计发现 1109 篇论文带有「关键结论被证伪」一类的说明，但是这些说明可能来自翻译错误、省略的约定或隐藏假设，所以不能把这 1109 篇论文写成已经被证明写错了的论文。",bvs:[]},
+ {date:"2026-12-12",title:"OpenAI 向公开数学仓库新增了 12 篇宣称解决重大问题的手稿",who:"主要参与者是 OpenAI，OpenAI 说这些手稿由它没有公开的内部模型生成",actor:"openai",field:"数论等多个领域",cats:["big", "verify"],catnote:"这个事件的主要成果属于大厂项目，因为 12 篇手稿由 OpenAI 没有公开的内部模型生成并且只署名 OpenAI；这个事件同时包含公司之外的独立验证工作，因为麻省理工学院网站上的验证页面以及 Michael Rubinstein 和 Andrew Sutherland 都记录了扩展黎曼假设形式化证明的独立机器检查。",
+  claim:"OpenAI 在中欧时间 2026 年 12 月 12 日 17 时 59 分向公开数学仓库新增了 12 篇研究手稿和相关文件。换算成北京时间，这个时间是 2026 年 12 月 13 日凌晨 0 时 59 分。OpenAI 说，这些手稿由它没有公开的内部模型生成。12 篇手稿分成三个研究家族。第一个家族有 8 篇手稿，研究超越数理论。超越数是不能成为有理系数多项式方程根的数。这 8 篇手稿分别研究算术张量几何、张量的阿代尔比较与霍奇滤过、周期的单值群与代数关系、Schanuel 猜想、阿贝尔簇的 Mumford-Tate 猜想、奇数 zeta 值的代数无关性、Leopoldt 猜想与 Gross-Kuzmin 猜想，以及 p 进 Schanuel 猜想。第二个家族有 3 篇手稿，研究丢番图问题。丢番图问题研究整数方程有没有整数解以及整数解有多少。这 3 篇手稿分别研究 abc 猜想、Vojta 猜想与强 Bombieri-Lang 猜想，以及混合志村簇的有效 Zilber-Pink 结果。第三个家族有 1 篇手稿，研究扩展黎曼假设。扩展黎曼假设手稿有 145 页。手稿宣称，每个数域的戴德金 zeta 函数在临界带内的非平凡零点都位于实部等于二分之一的直线上。数域是包含有理数并且只比有理数大有限倍的数系。戴德金 zeta 函数是黎曼 zeta 函数在数域上的推广。有理数是最简单的数域，所以普通黎曼猜想是这个更强宣称的一个特殊情形。abc 猜想手稿有 82 页。手稿宣称作者证明了每个固定数域上的 abc 猜想，并且给出了一个明确的上界。abc 猜想说的是，当三个没有共同素因子的正整数满足 a 加 b 等于 c 时，c 通常不能比 a、b、c 的不同素因子乘积大太多。手稿给出的明确上界非常巨大，所以「给出了明确上界」和「这个上界在实际计算中容易使用」是两件不同的事。Schanuel 猜想手稿有 21 页。手稿宣称作者证明了 Schanuel 猜想。Schanuel 猜想说的是，如果一组复数彼此之间没有有理数比例关系，那么这组复数和它们各自的指数值合在一起，至少包含同样数量的代数无关数。代数无关的意思是，这些数之间不存在一个系数为有理数的多项式关系。手稿还宣称 e、圆周率、圆周率的自然对数、e 的圆周率次方和圆周率的 e 次方彼此代数无关。",
+  verify:"这一项的验证状态必须和 OpenAI 的宣称分开写。上一版中还没有外部独立验证的笼统说法需要修正，因为现在已经有公开的独立机器检查记录。麻省理工学院网站上的验证页面记录了 OpenAI 数学仓库在提交版本 0a7d702ba75d 上的检查结果。扩展黎曼假设这一组解题模块和它们引用的仓库模块共有 1081 个模块和 199784 行 Lean 代码。检查在一台 192 核的亚马逊云服务器上运行，每一个运行证明代码的步骤都在没有网络连接的沙箱中运行。沙箱是把程序隔离起来运行的环境。验证页面报告的当前状态是全部检查通过，无网络沙箱构建在 210 秒内完成并且没有错误，5 个目标定理只依赖 Lean 的 3 个标准公理。Lean 内核重放和 lean4lean 重放都接受了全部 2008 个模块，这 2008 个模块包括扩展黎曼假设的 1081 个模块和 abc 猜想证明的 927 个模块。2026 年 12 月 13 日的公开核查文章还写明，Michael Rubinstein 和 Andrew Sutherland 分别运行了扩展黎曼假设的 Lean 证明，并且两项检查都通过了。两位检查者都强调，机器检查确认的是 OpenAI 写出的形式化陈述，两位检查者都没有说机器检查已经代替了人类同行评审。同行评审是同一领域的独立专家在论文发表前检查论证是否成立的程序。截至 2026 年 12 月 13 日上午 9 时 10 分，这批手稿还没有完成人类同行评审，所以不能把 OpenAI 的全部宣称写成已经得到数学界确认的定理。验证页面明确写明，检查的对象是 OpenAI 在挑战文件中写出的形式化陈述。这些形式化陈述是否准确表达了手稿宣称的数学命题，是一个单独的问题，机器检查本身没有解决这个问题。普通黎曼猜想在挑战文件中直接使用了 Mathlib 已经审定的黎曼猜想定义，Mathlib 是 Lean 的大型数学库，这一点使普通黎曼猜想的形式化陈述更容易核对。扩展黎曼假设、Hecke L 函数和 Artin L 函数使用了 OpenAI 自己写出的定义，数学家仍然需要逐条审查这些自定义定义是否与通常数学定义一致。abc 猜想的验证状态也需要分开写：麻省理工学院验证页面的模块重放覆盖了 abc 猜想证明的 927 个模块，但是 2026 年 12 月 13 日的公开核查文章写明，它没有找到 abc 猜想证明的独立检查记录。这两个说法并不矛盾，因为模块重放只说明这些模块能够被 Lean 内核接受，独立检查记录还需要说明检查者核对了哪一个目标陈述、使用了什么比较方法，以及形式化陈述是否对应手稿中的 abc 猜想。在没有这份记录时，不能把 abc 猜想写成已经得到独立确认。Hacker News 转发的 Schanuel 猜想材料也不是新的证明，它只是把 OpenAI 已经公开的手稿带到了讨论区。《Scientific American》报道说，智利天主教大学数学家 Hector Pasten 认为这一项特别值得注意，因为数学家过去不知道怎样处理这个问题，OpenAI 给出的证明很短，并且 Anthropic 没有宣称解决这个问题。这段话只是一位数学家的公开评价，不能写成 Schanuel 猜想已经得到数学界正式确认。Schanuel 猜想手稿的链接写在页面前面的民间项目与大厂项目对照部分。约 42% 这个数字也必须说清楚：它说的是 OpenAI 整个数学仓库中已经写成 Lean 形式化证明的顶线结论比例。顶线结论是一篇手稿最主要的结果。这个比例在 2026 年 10 月 7 日的仓库记录中写成 719 个顶线结果中有 300 个已经形式化，比例约为 42%。所以约 42% 不是这 12 篇新手稿中已经形式化的比例，也不是这 12 篇手稿的验证完成比例。OpenAI 仓库自己的说明提醒读者，一些没有形式化的结果可能存在问题。Lean 是一种让计算机逐行检查形式化证明的证明助手。计算机确认 Lean 代码内部逻辑自洽，并不自动证明 Lean 陈述准确表达了手稿用自然语言写出的定理。审查者还需要检查形式化陈述的定义、假设和结论是否与手稿中的数学命题完全对应。这批手稿的 Lean 覆盖范围也需要谨慎处理。一家公开统计网站在 2026 年 12 月 12 日晚统计说，这批材料包含 1249 页手稿和约 445 万行新增 Lean 代码，并且说 12 篇手稿中有 8 篇的主要结果出现在 Lean 覆盖范围说明中。另一篇公开分析文章写明，它打开的发布说明没有逐条交代每一个定理的 Lean 覆盖范围，因此不能仅凭仓库里有 Lean 文件就断定 12 篇手稿的全部结论都已经形式化。1249 页、约 445 万行和 8 篇是公开统计网站的统计结果，不能把这些数字写成已经得到独立机构确认的最终数字。",bvs:[]}
+];
+var MORE=[
+ {t:"OpenAI 新增了 12 篇宣称解决重大问题的数学手稿",m:"OpenAI 在中欧时间 2026 年 12 月 12 日 17 时 59 分把这些手稿加入了公开数学仓库，换算成北京时间是 2026 年 12 月 13 日凌晨 0 时 59 分",c:"var(--openai)",p:"OpenAI 说，这 12 篇手稿由它没有公开的内部模型生成。12 篇手稿分成三个研究家族：8 篇研究超越数理论，3 篇研究丢番图问题，1 篇研究扩展黎曼假设。扩展黎曼假设手稿有 145 页，它宣称每个数域的戴德金 zeta 函数在临界带内的非平凡零点都位于实部等于二分之一的直线上。有理数是最简单的数域，所以普通黎曼猜想是这个更强宣称的一个特殊情形。abc 猜想手稿有 82 页，它宣称作者证明了每个固定数域上的 abc 猜想，并且给出了一个明确的上界。截至 2026 年 12 月 13 日上午 9 时 10 分，扩展黎曼假设的形式化证明已经通过公开记录的独立机器检查，Michael Rubinstein 和 Andrew Sutherland 也分别运行了这份 Lean 证明并且检查通过。但是机器检查确认的是 OpenAI 写出的形式化陈述，数学家仍然需要审查扩展黎曼假设、Hecke L 函数和 Artin L 函数的自定义定义是否与通常数学定义一致，这批手稿也还没有完成人类同行评审。约 42% 这个数字说的是 OpenAI 整个数学仓库中已经写成 Lean 形式化证明的顶线结论比例，它不是这 12 篇新手稿中已经形式化的比例，也不是这 12 篇手稿的验证完成比例。"},
+ {t:"四维光滑庞加莱猜想被宣称证伪",m:"2026 年 12 月 4 日，OpenAI 公布了六份手稿，这个日期来自《Quanta Magazine》的报道",c:"var(--openai)",p:"OpenAI 宣称构造出了四维怪球，从而证伪了四维光滑庞加莱猜想。三维版本的庞加莱猜想是千禧年难题里唯一一个由人类数学家解决的，解决者是佩雷尔曼。UP 主评价说，这个结果达到了千禧年难题的级别，而且是一个位置比较高、之前一直没有人够得着的成果。这些手稿在报道发表时还没有完成同行评审，也还没有得到独立专家的完整确认。其中一部分构造已经写成了 Lean 形式化证明，但是局部写成形式化证明，不能读成整个结论已经得到确认。"},
+ {t:"abc 猜想等八项结果被宣称解决",m:"莱文特·阿尔珀格在美国东部时间 2026 年 12 月 7 日傍晚宣布了这些结果",c:"var(--anthropic)",p:"莱文特·阿尔珀格说，他和一位匿名同事大量使用 Claude，得到了 abc 猜想等八项结果，其中包括 abc 猜想和沃伊塔猜想。他说证明会在以后公开，他所说的关键新定义也没有公开。这个结果直接挑战了望月新一关于 abc 猜想的证明，因为望月新一的证明只在日本的一部分数学家中得到了承认。但是他公开的压缩包里有 41 个 Lean 文件，总计 7424 行代码，每一个文件都写出了一个定理陈述，每一个证明的位置都写着表示证明缺失的占位词 sorry，所以公开材料里有 0 个可以被计算机检查的完整证明。截至 2026 年 12 月 13 日上午，这八项结果仍然是宣布者提出的宣称，还没有得到独立确认。"},
+ {t:"奇点消解和半稳定约化被宣称解决",m:"普林斯顿大学的 János Kollár 和 Bhargav Bhatt 在 2026 年 12 月 6 日宣布收到匿名人士发来的代码",c:"var(--anon)",p:"一位匿名人士向这两位数学家发送了 450 万行 Lean 代码，宣称证明了正特征和混合特征下任意维的奇点消解和半稳定约化。两位数学家花了两天时间编译这些代码，然后公开了结果和一篇由大语言模型写成的解释性论文。Kollár 和 Bhatt 知道匿名人士是谁，但是他们按照对方的要求没有公开姓名。广中平佑在 1964 年证明了特征零的版本并获得菲尔兹奖，他在 2026 年 3 月去世，生前一直想把结果推广到其他特征但没有成功。UP 主把这项成果列为接近千禧年难题级别的成果。"},
+ {t:"克拉迪-卡陶猜想被意外证明",m:"2026 年 12 月 4 日，在 NPMYGO 众筹项目中完成",c:"var(--uni)",p:"参与者在攻哥德巴赫猜想的过程中，意外证明了克拉迪-卡陶猜想的偶数版本。这个猜想已经悬置了 57 年。证明的形式化工作由三位匿名贡献者分工完成。需要注意的是，「克拉迪-卡陶」是口播里的音译，这个猜想的原始名称还没有核对。"},
+ {t:"拓展黎曼猜想在两个特殊情形下被证明",m:"2026 年 11 月 29 日，xMax 和普渡大学的刘白英公布",c:"var(--gold)",p:"他们证明的是拓展黎曼猜想的一个受限版本：只对全实数域和 CM 域的 Dedekind ζ 函数成立。xMax 是一家估值 16 亿美元的公司，它曾经形式化了有限单群分类定理，代码有 4300 万行。UP 主对这件事的评价比较负面，他认为大公司是在摘容易摘的果实。"},
+ {t:"对称 q 稳定性猜想的形式化证明达到了约 17.8 亿行",m:"预印本在 2026 年 12 月 7 日公开，Lean 代码在 2026 年 12 月 9 日公开，谷歌研究团队在 2026 年 12 月 11 日公开宣布",c:"var(--google)",p:"南开大学的于磊提出了对称 q 稳定性猜想。这个猜想研究的是，当一个只输出 0 或 1 的平衡规则受到随机噪声干扰时，哪一种规则最能保持原来的信息。谷歌研究团队的 Adel Javanmard、Vahab Mirrokni 和 David P. Woodruff 宣称，他们证明了参数 q 在二分之一到 9 之间时，复制单个输入比特的规则是最优规则。这套 Lean 代码有 1781952636 行，分布在 656221 个文件中，未压缩大小约为 169.7 吉字节，其中绝大部分是机器生成的数值证书，也就是计算机可以逐项检查的小计算记录，真正供人阅读的核心证明代码约为 138380 行。作者团队自己完成了 30 次分段检查，但是团队之外的人还没有完整重跑这套证明，论文也还没有完成同行评审。UP 主把这类规模称为「数学工业化」的标志，意思是证明的规模已经大到只能靠机器生产和机器检查的程度。"},
+ {t:"全维度局部光滑性猜想被宣称解决",m:"2026 年 10 月 27 日，OpenAI 公布",c:"var(--openai)",p:"OpenAI 宣称解决了全维度局部光滑性猜想。UP 主说，这个结果一举解决了调和分析领域的四大猜想，相当于把陶哲轩研究方向的根基问题解决了。他们用的工具和张量、四元数有关。"},
+ {t:"单位距离猜想被宣称解决",m:"2026 年 5 月 20 日，OpenAI 公布",c:"var(--openai)",p:"OpenAI 宣称他们的内部推理模型解决了单位距离猜想，这是 Erdős 提出的离散几何问题。UP 主认为，这是 AI 做出的第一个达到菲尔兹奖水平的成果。他们用的方法是把代数数论的方法迁移到离散几何问题上。"},
+ {t:"六维球面辅结构被宣称解决",m:"2026 年 8 月底，Anthropic 的莱文特·阿尔珀格公布",c:"var(--anthropic)",p:"莱文特·阿尔珀格宣称解决了六维球面辅结构的问题。UP 主认为，这是第一个用人机协作方式做出的、达到菲尔兹奖水平的成果。这个结果后来由 OpenAI 用形式化的方法确认了。"}
+];
+var PLAYERS=[
+ {n:"OpenAI",q:"他们的做法是一次公布大量成果",c:"var(--openai)",p:"OpenAI 的特点是数量大、公布密集。他们一次在 GitHub 上公布了 722 篇论文，还公布了纳维-斯托克斯方程的 C、D 版本、全维度局部光滑性猜想、矩阵乘法指数和四维光滑庞加莱猜想等成果。UP 主把他们的做法形容为用战术核武器洗地，意思是靠数量覆盖。他们的内部推理模型比公开版本更强。上一版更新补上了一条 2026 年 12 月 11 日的新材料：路透社报道说，OpenAI 在这一天发布了 GPT-6.3 Astra。OpenAI 说，这个模型的新持续模式可以连续工作一天以上处理同一个问题。OpenAI 的管理人员在同一天对记者说，随着人工智能模型做数学的能力变强，加密系统面对的风险也会增加。这条材料说明模型能力与密码风险正在同时上升，但是它本身不是一项新的数学定理。OpenAI 又在 2026 年 12 月 12 日向公开数学仓库新增了 12 篇由内部未公开模型生成的手稿，宣称涉及 abc 猜想、扩展黎曼假设和 Schanuel 猜想等命题。截至 2026 年 12 月 13 日上午 9 时 10 分，扩展黎曼假设的形式化证明已经通过公开记录的独立机器检查，但是这批手稿还没有完成人类同行评审，形式化陈述与手稿命题的对应关系也还需要数学家审查，所以不能把 12 篇手稿的全部结论写成已经得到数学界确认的定理。"},
+ {n:"Anthropic",q:"他们的做法是集中攻克最难的问题",c:"var(--anthropic)",p:"Anthropic 的特点是成果数量相对少，但每一个都打在最关键的问题上：六维球面辅结构、黎曼猜想和广义黎曼猜想、VP≠VNP、不变子空间问题、格密码论文，以及 abc 猜想等八项结果。UP 主把他们的做法形容为用战略核武器打关键目标。他们的核心人物是莱文特·阿尔珀格，UP 主称他为「公司数学家」和「大祭司」。莱文特·阿尔珀格的风格比较高调，比如证明黎曼猜想时只公布形式化代码，迫使学术界快速审查。"},
+ {n:"谷歌",q:"他们的做法是投入资源建设基础设施",c:"var(--google)",p:"谷歌的成果主要体现在规模上：把两万多篇论文写成形式化代码，论文数量在 2026 年 12 月 5 日的统计中是 27939 篇，在 2026 年 12 月 9 日谷歌自己更新的目录中是 24807 篇；对称 q 稳定性猜想的形式化证明有 1781952636 行。原文还提到了 Gemini 4 智能体。UP 主把他们的做法形容为靠财力搞基础设施建设。谷歌在数学 AI 上的早期工作是 2024 年的 AlphaProof，它走的是强化学习加形式化验证的路线，在国际数学奥林匹克竞赛中拿到了银牌水平。"},
+ {n:"Kimi（月之暗面）",q:"国产模型里数学能力最强的之一",c:"var(--uni)",p:"Kimi 3.1 Pro 的数学能力大约相当于 GPT-5.5 的水平，和 OpenAI、Anthropic、谷歌这三家相比，大约有一代的差距，时间上大约是半年到九个月。它已经能实际参与这些工作了：前面提到过，它查出了那份 940 页传统证明的漏洞，陶哲轩读不变子空间论文时也用它来核对基础内容。"},
+ {n:"xMax（名称原文带问号，可能是 Axiom）",q:"一家专门做 AI 数学的公司",c:"var(--gold)",p:"xMax 的估值是 16 亿美元，它的目标是做出能够自主提出猜想、证明猜想并验证证明的数学 AI。它曾经形式化了有限单群分类定理，代码有 4300 万行。但在这一轮事件里，它只做出了拓展黎曼猜想的受限版本，UP 主认为它只是在摘容易摘的果实。这家公司的确切名称原文里带了问号，还需要核对。"},
+ {n:"民间参与者和众筹项目",q:"很多人用自己的 AI 分头尝试",c:"var(--anon)",p:"这一轮事件里，民间参与者做了不少事情。一位 16 岁的美国高中生搭了一个程序框架，挂出了 198 个猜想的解答，其中 82 个通过了完整的形式化验证。一位 18 岁的法国少年 Guillaume B 建了一个叫 Let's Solve 的平台，平台上有 6 万道题，人们用 AI 逐题尝试，几天之内解出了 2600 多道题。哥德巴赫猜想和 P=NP 也有众筹算力的项目在运行，做法是把问题拆成小块，任何人都可以领取一块，用自己的 AI 去攻。"},
+ {n:"成果的发布方式本身也变了",q:"很多成果直接发在 GitHub 上，不再先投期刊",c:"var(--ink)",p:"这一轮事件里，大量成果直接发布在 GitHub 上，没有先经过学术期刊的同行评议。UP 主因此开玩笑说 GitHub 成了「数学顶刊」，还有人把这类平台比作数学界的 LeetCode。发布和验证的顺序被改写了：以前是先审查、后公布，现在是先公布、再由社区验证。这正是这一页开头提醒你把「宣称」和「验证」分开看的原因。"}
+];
+
+/* 每个事件的一句话结论、一句话验证状态、是否已经通过机器检查、放在哪一条轨道。
+   顺序和上面 NODES 数组的顺序完全一致。 */
+var EXTRA=[
+ {one:"OpenAI 宣称内部推理模型解决了单位距离猜想，但是公开材料没有交代这个证明后来被验证到了什么程度。",status:"这项宣称还没有得到独立确认，公开材料只记录了 OpenAI 的宣称。",checked:false,lane:"big"},
+ {one:"莱文特·阿尔珀格宣称解决了六维球面辅结构问题，OpenAI 后来用形式化的方法确认了这个结果。",status:"机器已经检查过这项成果的形式化版本，检查由另一家公司完成。",checked:true,lane:"big"},
+ {one:"OpenAI 宣称解决了纳维-斯托克斯方程的 C、D 两个版本，但是人类阅读版证明和 Lean 版本是否一致后来受到了质疑。",status:"这项宣称还没有得到独立确认，人类阅读版的证明仍然需要独立检查。",checked:false,lane:"big"},
+ {one:"OpenAI 一次公布了 722 篇数学论文，这批论文没有先经过传统的同行评议。",status:"这批论文还没有得到逐篇独立确认，其中一部分后来被其他研究者实际使用了。",checked:false,lane:"big"},
+ {one:"OpenAI 在同一天公布了三个成果，公开材料没有逐项交代每个成果分别验证到了什么程度。",status:"这三个成果还没有得到逐项独立确认，公开材料只说其中一部分经过了物理学家团队的检验。",checked:false,lane:"big"},
+ {one:"山东大学团队证明了哥德巴赫猜想在一个附加谱假设和广义黎曼猜想同时成立时成立，哥德巴赫猜想本身还没有得到无条件证明。",status:"这是一个有条件的证明，剩下的附加谱假设还没有被证明，所以哥德巴赫猜想还不能算被证明。",checked:false,lane:"civic"},
+ {one:"莱文特·阿尔珀格宣称证明了黎曼猜想，机器检查已经通过，但是人类可读的完整证明和正式承认都还没有完成。",status:"机器已经检查过这份形式化证明，检查者确认代码证明的正是 Mathlib 中已经审定的黎曼猜想陈述。",checked:true,lane:"big"},
+ {one:"Anthropic 和 OpenAI 先后宣称证明了 VP 不等于 VNP，公开材料没有交代第三方独立验证的结果。",status:"这项宣称还没有得到第三方独立确认，两家公司都宣称可信度是 99.99%。",checked:false,lane:"big"},
+ {one:"黎曼猜想证明的代码和自然语言版本都被大幅压缩了，但是可以从头读到尾的完整自然语言证明仍然没有出现。",status:"压缩工作本身不是验证，人类理解这一层还没有完成。",checked:true,lane:"big"},
+ {one:"Anthropic 公布了四篇格密码论文，密码学界要求各个实验室和密码学界合作评估这些成果的影响。",status:"这些成果还没有完成密码学界的合作评估，Anthropic 宣称它们不影响现有的加密系统。",checked:false,lane:"big"},
+ {one:"Anthropic 用一篇 5 页的论文给出了不变子空间问题的反例，这篇论文宣称已经通过了形式化验证。",status:"这项宣称还没有得到独立确认，公开材料没有交代是否有其他人独立验证过。",checked:false,lane:"big"},
+ {one:"OpenAI 宣称证伪了四维光滑庞加莱猜想，这些手稿还没有完成同行评审。",status:"这项宣称还没有得到独立确认，其中一部分构造写成了形式化证明不能读成整个结论已经得到确认。",checked:false,lane:"big"},
+ {one:"一位匿名人士发来的 450 万行 Lean 代码宣称解决了奇点消解问题，普林斯顿大学的两位数学家编译并公开了这份代码。",status:"机器已经检查过这份形式化证明，两位数学家花了两天时间编译代码并且编译通过。",checked:true,lane:"civic"},
+ {one:"莱文特·阿尔珀格宣称解决了 abc 猜想等八项结果，但是公开材料里只有定理陈述，没有可以被计算机检查的完整证明。",status:"这八项结果还没有得到独立确认，公开压缩包里有 41 个定理陈述和 0 个完整证明。",checked:false,lane:"big"},
+ {one:"谷歌团队宣称证明了对称 q 稳定性猜想，作者团队自己完成了分段检查，但是团队之外的人还没有完整重跑这套证明。",status:"这项宣称还没有得到独立确认，作者团队自己的检查不能写成独立确认。",checked:false,lane:"big"},
+ {one:"OpenAI 新增了 12 篇宣称解决重大问题的手稿，其中扩展黎曼假设的形式化证明已经通过独立机器检查，但是这批手稿还没有完成人类同行评审。",status:"机器已经检查过扩展黎曼假设的形式化陈述，自定义定义和陈述对应关系还需要数学家审查。",checked:true,lane:"big"}
+];
+var ACTORS={
+  openai:{name:"OpenAI",color:"var(--openai)"},
+  anthropic:{name:"Anthropic（包括莱文特参与的成果）",color:"var(--anthropic)"},
+  google:{name:"谷歌",color:"var(--google)"},
+  uni:{name:"高校和民间",color:"var(--uni)"},
+  anon:{name:"匿名人士",color:"var(--anon)"}
+};
+var CATS={
+  big:{name:"这个事件主要属于大厂项目",color:"var(--big)"},
+  uni:{name:"这个事件主要属于民间、大学或开放社区项目",color:"var(--civic)"},
+  anon:{name:"这个事件主要属于身份没有公开的个人项目",color:"var(--anon)"},
+  verify:{name:"这个事件包含公司之外的独立验证工作",color:"var(--gold)"}
+};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function bars(el,rows,max){
+  el.innerHTML=rows.map(function(r){
+    var w=max?Math.max(2,r.v/max*100):r.w;
+    return '<div class="bar-row"><span class="bl">'+esc(r.label)+'</span><div class="bar-line"><div class="bar-track"><div class="bar-fill'+(r.hatch?' hatched':'')+'" style="width:'+w+'%;background:'+r.color+'"></div></div><span class="bar-val">'+esc(r.show)+'</span></div></div>';
+  }).join("");
+}
+bars(document.getElementById("bymonth"),[
+ {label:"2026 年 5 月出现了 1 个主线事件。",v:1,show:"1 个事件",color:"var(--openai)"},
+ {label:"2026 年 8 月出现了 1 个主线事件。",v:1,show:"1 个事件",color:"var(--anthropic)"},
+ {label:"2026 年 9 月出现了 1 个主线事件。",v:1,show:"1 个事件",color:"var(--openai)"},
+ {label:"2026 年 10 月出现了 2 个主线事件。",v:2,show:"2 个事件",color:"var(--openai)"},
+ {label:"2026 年 11 月出现了 4 个主线事件。",v:4,show:"4 个事件",color:"var(--anthropic)"},
+ {label:"2026 年 12 月到 12 日为止出现了 7 个主线事件。",v:7,show:"7 个事件",color:"var(--anthropic)"}],7);
+bars(document.getElementById("byactor"),[
+ {label:"Anthropic 和莱文特相关的事件有 7 个，是所有参与者中最多的。",v:7,show:"7 个事件",color:"var(--anthropic)"},
+ {label:"OpenAI 主导的事件有 6 个，其中第 6 个是新增 12 篇手稿这件事。",v:6,show:"6 个事件",color:"var(--openai)"},
+ {label:"山东大学团队主导的事件有 1 个，这个事件是哥德巴赫猜想的条件性证明。",v:1,show:"1 个事件",color:"var(--uni)"},
+ {label:"身份没有公开的个人主导的事件有 1 个，这个事件是奇点消解的代码。",v:1,show:"1 个事件",color:"var(--anon)"},
+ {label:"谷歌主导的事件有 1 个，这个事件包含对称 q 稳定性猜想和形式化论文项目。",v:1,show:"1 个事件",color:"var(--google)"}],7);
+function logw(v){return Math.max(3,(Math.log10(v)-3)/(Math.log10(2e9)-3)*100)}
+bars(document.getElementById("scalebars"),[
+ {label:"abc 猜想等八项结果的公开压缩包有 7424 行代码，这些代码只有定理陈述和表示证明缺失的占位词。",w:logw(7424),show:"7424 行",color:"var(--warn)",hatch:true},
+ {label:"OpenAI 扩展黎曼假设证明的解题模块和引用模块共有 199784 行代码，这组模块已经通过独立机器检查。",w:logw(199784),show:"199784 行",color:"var(--openai)"},
+ {label:"OpenAI 在 2026 年 12 月 12 日新增的材料约有 445 万行 Lean 代码，这个数字来自一家公开统计网站的统计。",w:logw(4.45e6),show:"约 445 万行",color:"var(--openai)"},
+ {label:"奇点消解的形式化证明有 450 万行代码，这份代码由一位没有公开姓名的人士发送给普林斯顿大学的数学家。",w:logw(4.5e6),show:"450 万行",color:"var(--anon)"},
+ {label:"黎曼猜想证明的原始版本约有 1700 万行代码，计算机可以检查这份代码，但是人没有办法靠阅读它理解证明思路。",w:logw(1.7e7),show:"约 1700 万行",color:"var(--anthropic)"},
+ {label:"有限单群分类定理的形式化证明有 4300 万行代码，这一条放在图里只是为了让读者有一个规模对照。",w:logw(4.3e7),show:"4300 万行",color:"var(--muted)"},
+ {label:"谷歌对称 q 稳定性猜想的形式化证明有 1781952636 行代码，其中绝大部分是机器生成的数值证书。",w:logw(1.781952636e9),show:"1781952636 行",color:"var(--google)"}]);
+function logw2(v){return Math.max(4,(Math.log10(v)-4)/(Math.log10(1.7e7)-4)*100)}
+var leanEl=document.getElementById("leanbars");
+if(leanEl)bars(leanEl,[
+ {label:"最初公布的原始版本约有 1700 万行代码。",w:logw2(1.7e7),show:"约 1700 万行",color:"var(--anthropic)"},
+ {label:"一组公开材料记录的可读版有 477124 行代码。",w:logw2(477124),show:"477124 行",color:"var(--gold)"},
+ {label:"另一组公开材料记录的可读版约有 30 万行代码。",w:logw2(3e5),show:"约 30 万行",color:"var(--gold)"},
+ {label:"一组公开材料记录的紧凑版有 112827 行代码。",w:logw2(112827),show:"112827 行",color:"var(--uni)"},
+ {label:"另一组公开材料记录的紧凑版约有 7.6 万行代码。",w:logw2(7.6e4),show:"约 7.6 万行",color:"var(--uni)"}]);
+var pageEl=document.getElementById("pagebars");
+if(pageEl)bars(pageEl,[
+ {label:"Bartosz Naskrecki 写的自然语言版本有 1200 页。",v:1200,show:"1200 页",color:"var(--anthropic)"},
+ {label:"David 借助 Gemini 和 GPT 写的自然语言版本有 322 页。",v:322,show:"322 页",color:"var(--google)"},
+ {label:"Michael Rubinstein 写的自然语言版本有 265 页。",v:265,show:"265 页",color:"var(--openai)"},
+ {label:"Jimmy Adriaenssola 写的自然语言版本有 117 页。",v:117,show:"117 页",color:"var(--anon)"},
+ {label:"Robin Zhang 写的版本有 76 页，这一版更像一份形式化证明的导读。",v:76,show:"76 页",color:"var(--uni)"}],1200);
+var twinEl=document.getElementById("twinbars");
+if(twinEl)bars(twinEl,[
+ {label:"陶哲轩和梅纳德保持多年的纪录是质数间隔不超过 246。",v:246,show:"间隔不超过 246",color:"var(--muted)"},
+ {label:"GPT-6 达到的结果是质数间隔不超过 186。",v:186,show:"间隔不超过 186",color:"var(--openai)"},
+ {label:"2026 年 12 月 5 日新论文的结果是质数间隔不超过 176。",v:176,show:"间隔不超过 176",color:"var(--anthropic)"}],246);
+var rb=document.getElementById("riemann-bv");
+if(rb)rb.innerHTML=NODES[6].bvs.map(function(b){return '<span class="bv">'+b+'</span>'}).join("");
+document.getElementById("moregrid").innerHTML=MORE.map(function(m){
+  return '<div class="card"><div class="top" style="background:'+m.c+'"></div><p class="meta">'+esc(m.m)+'</p><h3>'+esc(m.t)+'</h3>'
+    +'<details class="inner"><summary>点击这里可以展开这项成果的完整说明。</summary><p>'+esc(m.p)+'</p></details></div>';
+}).join("");
+document.getElementById("playergrid").innerHTML=PLAYERS.map(function(m){
+  return '<div class="card player"><div class="top" style="background:'+m.c+'"></div><p class="meta">这一张卡片介绍的参与者是'+esc(m.n)+'。</p><p class="summary">'+esc(m.q)+'。</p>'
+    +'<details class="inner"><summary>点击这里可以展开这位参与者的完整介绍。</summary><p>'+esc(m.p)+'</p></details></div>';
+}).join("");
+
+/* 事件卡片的统一渲染：双泳道时间线和筛选卡片共用同一份数据 */
+function evHTML(n,i){
+  var x=EXTRA[i];
+  var dots=n.cats.map(function(c){return '<span class="dot" style="background:'+CATS[c].color+'"></span>'}).join("");
+  return '<article class="ev'+(x.checked?'':' unconfirmed')+(n.turning?' turning':'')+'" data-i="'+i+'">'
+    +'<p class="when">这个事件的日期是 '+esc(n.date)+'。'+esc(n.who)+'。这个事件属于'+esc(n.field.slice(-2)==='领域'?n.field:n.field+'领域')+'。</p>'
+    +'<h3 class="ttl" style="margin:0 0 8px">'+esc(n.title)+'</h3>'
+    +'<p class="one">'+esc(x.one)+'</p>'
+    +'<p class="statusline">'+dots+esc(x.status)+'</p>'
+    +'<button class="expandbtn" aria-expanded="false">点击这里可以展开「'+esc(n.title)+'」这个事件的完整解释。</button>'
+    +'<div class="ev-body">'
+    +'<div class="categorybox"><h4>下面这句话说明这个事件主要属于哪一类项目。</h4>'+esc(n.catnote)+'</div>'
+    +'<div class="claimgrid"><div><h4>下面这段话写的是他们宣称自己做到了什么。</h4>'+esc(n.claim)+'</div>'
+    +'<div><h4>下面这段话写的是这件事被验证到了什么程度。</h4>'+esc(n.verify)+'</div></div>'
+    +(n.bvs.length?'<p class="bvs">UP 主讲这件事的投稿的 BV 号是下面这些编号。BV 号是哔哩哔哩视频的编号。'+n.bvs.map(function(b){return '<span class="bv">'+b+'</span>'}).join("")+'</p>'
+      :'<p class="bvs note">这一页没有列出讲这件事的投稿的 BV 号。BV 号是哔哩哔哩视频的编号。</p>')
+    +'</div></article>';
+}
+function bindExpand(root){
+  Array.prototype.forEach.call(root.querySelectorAll(".expandbtn"),function(btn){
+    btn.addEventListener("click",function(){
+      var card=btn.parentElement,open=card.classList.toggle("open");
+      var title=NODES[Number(card.getAttribute("data-i"))].title;
+      btn.setAttribute("aria-expanded",open?"true":"false");
+      btn.textContent=open?("点击这里可以收起「"+title+"」这个事件的完整解释。"):("点击这里可以展开「"+title+"」这个事件的完整解释。");
+    });
+  });
+}
+var laneBig=document.getElementById("lane-big"),laneCivic=document.getElementById("lane-civic");
+laneBig.innerHTML=NODES.map(function(n,i){return EXTRA[i].lane==="big"?evHTML(n,i):""}).join("");
+laneCivic.innerHTML=NODES.map(function(n,i){return EXTRA[i].lane==="civic"?evHTML(n,i):""}).join("");
+bindExpand(laneBig);bindExpand(laneCivic);
+
+/* 筛选、搜索和卡片网格 */
+var active="all",activeCat="all";
+var filtersEl=document.getElementById("filters");
+filtersEl.innerHTML='<button class="chip" data-f="all" aria-pressed="true">点击这里可以显示全部 16 个事件</button>'+Object.keys(ACTORS).map(function(k){
+  var n=NODES.filter(function(x){return x.actor===k}).length;
+  return '<button class="chip" data-f="'+k+'" aria-pressed="false"><span class="dot" style="background:'+ACTORS[k].color+'"></span>点击这里只看'+ACTORS[k].name+'主导的 '+n+' 个事件</button>';
+}).join("");
+var catFiltersEl=document.getElementById("catfilters");
+catFiltersEl.innerHTML='<button class="chip" data-c="all" aria-pressed="true">点击这里可以显示全部项目类别</button>'+Object.keys(CATS).map(function(k){
+  var n=NODES.filter(function(x){return x.cats.indexOf(k)>=0}).length;
+  return '<button class="chip" data-c="'+k+'" aria-pressed="false"><span class="dot" style="background:'+CATS[k].color+'"></span>点击这里只看'+CATS[k].name.replace('这个事件','')+'的 '+n+' 个事件</button>';
+}).join("");
+function renderCards(){
+  var q=document.getElementById("q").value.trim().toLowerCase();
+  var list=NODES.map(function(n,i){return{n:n,i:i}}).filter(function(o){
+    var n=o.n;
+    if(active!=="all"&&n.actor!==active)return false;
+    if(activeCat!=="all"&&n.cats.indexOf(activeCat)<0)return false;
+    if(!q)return true;
+    return (n.title+n.who+n.field+n.catnote+EXTRA[o.i].one+EXTRA[o.i].status+n.cats.map(function(c){return CATS[c].name}).join(" ")+n.claim+n.verify+n.date+n.bvs.join(" ")).toLowerCase().indexOf(q)>=0;
+  });
+  document.getElementById("countline").textContent="现在显示的是 16 个事件中的 "+list.length+" 个"
+    +(active!=="all"?"，筛选条件是主要参与者为"+ACTORS[active].name:"")
+    +(activeCat!=="all"?"，项目类别的筛选条件是"+CATS[activeCat].name:"")
+    +(q?"，搜索关键词是「"+q+"」":"")+"。";
+  var grid=document.getElementById("cardgrid");
+  grid.innerHTML=list.length?list.map(function(o){return evHTML(o.n,o.i)}).join("")
+    :'<p class="panel" style="margin:0">没有找到符合条件的事件。你可以换一个关键词再试，或者点击上面的按钮回到显示全部 16 个事件和全部项目类别。</p>';
+  bindExpand(grid);
+}
+filtersEl.addEventListener("click",function(e){
+  var b=e.target.closest("[data-f]");if(!b)return;
+  active=b.getAttribute("data-f");
+  Array.prototype.forEach.call(filtersEl.querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
+  renderCards();
+});
+catFiltersEl.addEventListener("click",function(e){
+  var b=e.target.closest("[data-c]");if(!b)return;
+  activeCat=b.getAttribute("data-c");
+  Array.prototype.forEach.call(catFiltersEl.querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
+  renderCards();
+});
+document.getElementById("q").addEventListener("input",renderCards);
+renderCards();
+</script>
+</body>
+</html>
