@@ -284,6 +284,84 @@ footer .mono{word-break:break-all}
   .theme-toggle{margin-left:auto;flex:0 0 auto;background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:6px 14px;font-family:inherit;font-size:14px;font-weight:800;line-height:1.5;cursor:pointer;white-space:nowrap}
   .theme-toggle:hover{background:var(--ink);color:var(--bg)}
   .theme-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- dashboard 三视图 ---------- */
+:root{
+  --lv1:#c81e1e;--lv2:#c2410c;--lv3:#a16207;--lv4:#0e7c86;--lv5:#15803d;--lv6:#1d7a3a;--lv7:#9a6b12;--lvtext:#fff;
+}
+html[data-theme="dark"]{
+  --lv1:#ff6b6b;--lv2:#ff8a5b;--lv3:#e8b93e;--lv4:#2fb3bf;--lv5:#4cc06a;--lv6:#6fd48a;--lv7:#f0c64a;--lvtext:#141413;
+}
+.dash-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.dash-stats span{border:3px solid var(--line);background:var(--paper);padding:12px 16px;font-size:14px;font-weight:700;line-height:1.6}
+.dash-stats span b{font-family:"Archivo Black","Noto Sans SC",sans-serif;font-size:26px;margin-right:8px;line-height:1}
+.view-tabs{display:flex;flex-wrap:wrap;gap:0;border:3px solid var(--line);border-bottom:0;background:var(--paper)}
+.view-tabs button{flex:1;min-width:120px;border:0;border-right:2px solid var(--line);background:var(--paper);color:var(--ink);padding:13px 10px;font-size:15px;font-weight:900;cursor:pointer;line-height:1.5;min-height:48px}
+.view-tabs button:last-child{border-right:0}
+.view-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.view-tabs button:hover{background:var(--soft);color:var(--ink)}
+.view-tabs button[aria-selected="true"]:hover{background:var(--ink);color:var(--bg)}
+.view-panel{border:3px solid var(--line);background:var(--paper);padding:20px}
+.view[hidden]{display:none}
+.grid-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.gcell{position:relative;min-height:112px;border:3px solid var(--line);padding:12px 10px 8px;text-align:left;cursor:pointer;color:var(--lvtext);font-family:inherit;line-height:1.5;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.gcell .gfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;margin-top:6px}
+.gcell:hover{outline:4px solid var(--verify);outline-offset:2px}
+.gcell .gname{font-weight:900;font-size:14px;line-height:1.45;word-break:break-all}
+.gcell .gmeta{font-size:11.5px;font-weight:700;opacity:.92;line-height:1.5}
+.gcell .gnum{position:absolute;top:6px;right:8px;font-family:"JetBrains Mono",monospace;font-size:11px;opacity:.8}
+.gcell.lv1{background:var(--lv1)}.gcell.lv2{background:var(--lv2)}.gcell.lv3{background:var(--lv3)}
+.gcell.lv4{background:var(--lv4)}.gcell.lv5{background:var(--lv5)}.gcell.lv6{background:var(--lv6)}.gcell.lv7{background:var(--lv7)}
+.gcell.pending{border-style:dashed}
+.gcell .gflag{flex:0 0 auto;font-size:10.5px;font-weight:900;border:1.5px solid currentColor;padding:0 3px;line-height:1.35;max-width:40px;text-align:center}
+.plot-wrap{position:relative;height:360px;border-left:3px solid var(--line);border-bottom:3px solid var(--line);margin:8px 12px 34px 8px}
+.plot-wrap .ylab{position:absolute;left:-3px;transform:translateX(-100%);padding-right:8px;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1}
+.plot-wrap .xlab{position:absolute;bottom:-28px;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.plot-dot{position:absolute;width:15px;height:15px;border:2px solid var(--line);border-radius:50%;transform:translate(-50%,50%);cursor:pointer;padding:0}
+.plot-dot:hover{outline:4px solid var(--verify);outline-offset:2px;z-index:2}
+.plot-dot[data-lv="1"]{background:var(--lv1)}.plot-dot[data-lv="2"]{background:var(--lv2)}.plot-dot[data-lv="3"]{background:var(--lv3)}
+.plot-dot[data-lv="4"]{background:var(--lv4)}.plot-dot[data-lv="5"]{background:var(--lv5)}.plot-dot[data-lv="6"]{background:var(--lv6)}.plot-dot[data-lv="7"]{background:var(--lv7)}
+.plot-gridline{position:absolute;left:0;right:0;border-top:1px dashed var(--line);opacity:.35}
+.table-view{overflow-x:auto}
+.table-view table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+.table-view th,.table-view td{border:2px solid var(--line);padding:9px 12px;text-align:left;line-height:1.65;vertical-align:top}
+.table-view th{background:var(--ink);color:var(--bg);font-weight:900;font-size:13px;white-space:nowrap}
+.table-view tbody tr{cursor:pointer}
+.table-view tbody tr:hover{background:var(--soft)}
+.table-view .lvtag{display:inline-block;border:2px solid var(--line);padding:1px 8px;font-size:12px;font-weight:900;color:var(--lvtext);white-space:nowrap}
+.table-view .lvtag.lv1{background:var(--lv1)}.table-view .lvtag.lv2{background:var(--lv2)}.table-view .lvtag.lv3{background:var(--lv3)}
+.table-view .lvtag.lv4{background:var(--lv4)}.table-view .lvtag.lv5{background:var(--lv5)}.table-view .lvtag.lv6{background:var(--lv6)}.table-view .lvtag.lv7{background:var(--lv7)}
+.dash-legend{display:flex;flex-wrap:wrap;gap:8px 18px;border:3px solid var(--line);border-top:0;background:var(--soft);padding:14px 18px;font-size:13px;line-height:1.7}
+.dash-legend .li{display:flex;align-items:center;gap:8px}
+.dash-legend .sw{width:16px;height:16px;border:2px solid var(--line);flex:0 0 auto}
+.detail-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:none}
+.detail-mask.open{display:block}
+.detail-panel{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);background:var(--paper);border-left:4px solid var(--line);z-index:61;transform:translateX(105%);transition:transform .2s ease;overflow-y:auto}
+.detail-panel.open{transform:translateX(0)}
+.detail-inner{padding:24px 24px 60px;line-height:1.8}
+.detail-close{float:right;background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:6px 14px;font-weight:900;cursor:pointer;font-size:14px;min-height:42px}
+.detail-close:hover{background:var(--ink);color:var(--bg)}
+.detail-title{font-size:23px;font-weight:900;line-height:1.4;margin:0 0 4px}
+.detail-en{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);margin:0 0 18px}
+.detail-ladder{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 8px}
+.detail-ladder i{height:22px;border:2px solid var(--line);display:block}
+.detail-ladder i.on{background:var(--verify)}
+.detail-ladder i.on.hi{background:var(--civic)}
+.detail-ladder i.on.top{background:var(--gold)}
+.detail-lvname{font-weight:900;font-size:15px;margin:0 0 16px}
+.detail-block{border:2px solid var(--line);padding:12px 14px;margin-bottom:12px;font-size:14.5px;line-height:1.8}
+.detail-block h4{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:900}
+.detail-block a{color:var(--big);font-weight:700;text-decoration:underline}
+.detail-jump{display:inline-block;background:var(--ink);color:var(--bg);border:2px solid var(--line);padding:8px 14px;font-weight:900;cursor:pointer;font-size:14px;min-height:44px}
+.detail-jump:hover{background:var(--soft);color:var(--ink)}
+@media(max-width:900px){
+  .grid-view{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+  .gcell{min-height:96px;padding:9px 7px}
+  .gcell .gname{font-size:12.5px}
+  .plot-wrap{height:300px}
+  .plot-wrap .ylab{font-size:10px}
+}
+
 </style>
 <script>(function(){try{var t=localStorage.getItem('amap-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}})()</script>
 </head>
@@ -323,7 +401,7 @@ footer .mono{word-break:break-all}
 </div></header>
 
 <nav class="toc" aria-label="页面目录"><div class="wrap">
-  <a href="#scoreboard">看问题记分板</a>
+  <a href="#dashboard">看总览</a>
   <a href="#timeline">看双泳道时间线</a>
   <a href="#ladder">看验证阶梯</a>
   <a href="#compare">看两类项目对照</a>
@@ -336,19 +414,28 @@ footer .mono{word-break:break-all}
 
 <main class="wrap">
 
-<section id="scoreboard">
-  <div class="sec-head"><span class="no">中文增补</span>
-    <h2>把页面里出现过的问题列成一张记分板：哪些被拿下了，哪些还停在宣称</h2>
-    <p>这张表只收录本页面已经写到的问题，不额外增加，也不声称覆盖数学的全部开放问题。每个问题按本页面的七层验证阶梯标注它到达的层级——停在哪一层，就说明它还差哪几步。中文名和一句话背景是为中文读者加的，英文原名可以在维基百科核对。状态口径和本页其余部分完全一致：机器检查通过不等于同行评审完成，同行评审完成也不等于正式承认。</p>
+<section id="dashboard">
+  <div class="sec-head"><span class="no">总览</span>
+    <h2>先把所有被追踪的问题放在一起看，再决定要不要读后面的长篇分析。</h2>
+    <p>这一块借用了 Mathocalypse Tracker 的三视图结构：网格看全景，时间看节奏，表格看细节。颜色不是「谁解的」，而是沿用本页更严的七层验证阶梯——从只公开宣称到正式承认，颜色越靠后表示验证越充分。点任意一格、一个点或一行，右侧会展开这个问题的完整判断。</p>
   </div>
-  <div class="sb-stats" id="sb-stats"></div>
-  <div class="sb-ctrl" id="sb-ctrl"></div>
-  <div class="sb-wrap"><table class="sb-table">
-    <thead><tr><th>问题</th><th>领域</th><th>当前层级</th><th>谁解的</th><th>证明形式</th><th>证据与查看</th></tr></thead>
-    <tbody id="sb-body"></tbody>
-  </table></div>
-  <p class="note" style="margin-top:14px">这张表借用了 Damon Binder 维护的 Mathocalypse Tracker 的记分板形式，但只收录本页面已有的问题，并加上中文译名、一句话背景和本页的七层验证口径。原项目英文页面在 <a href="https://defensesindepth.bio/mathocalypse-tracker/" target="_blank" rel="noopener">defensesindepth.bio/mathocalypse-tracker</a>。原项目把「有公开证明」记为已解决；这里按本页口径继续往下分，例如黎曼猜想标在第 5 层，BSD 秩命题标在第 1 层，两者都没有完成同行评审和正式承认。</p>
+  <div class="dash-stats" id="dash-stats"></div>
+  <div class="view-tabs" id="view-tabs" role="tablist" aria-label="切换总览视图">
+    <button type="button" data-view="grid" role="tab" aria-selected="true">网格视图：一眼看全景</button>
+    <button type="button" data-view="plot" role="tab" aria-selected="false">时间视图：事件出现的节奏</button>
+    <button type="button" data-view="table" role="tab" aria-selected="false">表格视图：逐条看状态</button>
+  </div>
+  <div class="view-panel">
+    <div id="grid-view" class="view grid-view" role="tabpanel"></div>
+    <div id="plot-view" class="view" role="tabpanel" hidden></div>
+    <div id="table-view" class="view table-view" role="tabpanel" hidden></div>
+  </div>
+  <div class="dash-legend" id="dash-legend"></div>
 </section>
+<div class="detail-mask" id="detail-mask"></div>
+<aside class="detail-panel" id="detail-panel" aria-hidden="true"><div class="detail-inner" id="detail-inner"></div></aside>
+
+
 
 <section id="timeline">
   <div class="sec-head"><span class="no">第一部分</span>
@@ -997,6 +1084,7 @@ var sbF="all",sbP="all";
 var sbCtrl=document.getElementById("sb-ctrl");
 var sbStatus=[["all","全部状态"],["claim","前三层（仅宣称）"],["machine","机器检查通过"],["review","同行评审及以上"]];
 var sbProofs=[["all","全部证明形式"],["written","书面证明"],["formal","形式化证明"],["both","书面 + 形式化"],["none","无公开证明"]];
+if(sbCtrl){
 sbCtrl.innerHTML="<div class=\"sb-ctlline\"><span class=\"sb-ctllab\">按验证层级看</span>"+sbStatus.map(function(o){return "<button type=\"button\" class=\"sb-chip\" data-f=\""+o[0]+"\" aria-pressed=\""+(o[0]==="all"?"true":"false")+"\">"+o[1]+"</button>"}).join("")+"</div>"
  +"<div class=\"sb-ctlline\"><span class=\"sb-ctllab\">按证明形式看</span>"+sbProofs.map(function(o){return "<button type=\"button\" class=\"sb-chip\" data-p=\""+o[0]+"\" aria-pressed=\""+(o[0]==="all"?"true":"false")+"\">"+o[1]+"</button>"}).join("")+"</div>";
 (function(){
@@ -1059,6 +1147,118 @@ sbCtrl.addEventListener("click",function(e){
   renderSB();
 });
 renderSB();
+}
+
+
+/* ---------- dashboard 三视图 ---------- */
+var DASH_VIEW="grid";
+function nodeLevel(i){
+  var lv=0;
+  SCORE.forEach(function(x){if(x.ev===i&&x.level>lv)lv=x.level});
+  if(lv)return lv;
+  return EXTRA[i]&&EXTRA[i].checked?4:1;
+}
+(function(){
+  var counts={};for(var i=1;i<=7;i++)counts[i]=0;
+  SCORE.forEach(function(x){counts[x.level]++});
+  var n4=counts[4]+counts[5]+counts[6]+counts[7];
+  var n6=counts[6]+counts[7];
+  document.getElementById("dash-stats").innerHTML="<span><b>"+SCORE.length+"</b> 个被追踪的问题</span>"
+    +"<span><b>"+n4+"</b> 个通过机器检查</span>"
+    +"<span><b>"+n6+"</b> 个到同行评审及以上</span>"
+    +"<span><b>"+NODES.length+"</b> 个主线事件</span>";
+  var LVN=["","仅公开宣称","公开手写稿","写成形式化陈述","机器检查通过","陈述审查完成","同行评审完成","正式承认"];
+  document.getElementById("dash-legend").innerHTML=LVN.map(function(n,i){
+    return i?"<span class=\"li\"><span class=\"sw\" style=\"background:var(--lv"+i+")\"></span>第 "+i+" 层 "+n+"</span>":"";
+  }).join("")+"<span class=\"li\">虚线边框表示还没有公开可检查的证明</span>";
+})();
+function renderGrid(){
+  document.getElementById("grid-view").innerHTML=SCORE.map(function(x,i){
+    var flag=x.proof==="formal"?"形":(x.proof==="both"?"形+文":(x.proof==="none"?"无证明":"文"));
+    return "<button type=\"button\" class=\"gcell lv"+x.level+(x.proof==="none"?" pending":"")+"\" data-score=\""+i+"\" title=\""+esc(x.zh)+"："+esc(SB_LV[x.level])+"\">"
+      +"<span class=\"gnum\">"+(i+1)+"</span><span class=\"gname\">"+esc(x.zh)+"</span>"
+      +"<span class=\"gfoot\"><span class=\"gmeta\">第 "+x.level+" 层</span><span class=\"gflag\">"+flag+"</span></span></button>";
+  }).join("");
+}
+function renderPlot(){
+  var months=["5月","6月","7月","8月","9月","10月","11月","12月"];
+  var h="<div class=\"plot-wrap\">";
+  for(var lv=1;lv<=7;lv++){
+    var y=100-(lv-1)/6*88;
+    h+="<div class=\"plot-gridline\" style=\"top:"+y+"%\"></div><span class=\"ylab\" style=\"top:"+y+"%\">第"+lv+"层</span>";
+  }
+  NODES.forEach(function(n,i){
+    var lv=nodeLevel(i);
+    var x=4+i/(NODES.length-1)*92;
+    var y=100-(lv-1)/6*88;
+    h+="<button type=\"button\" class=\"plot-dot\" data-lv=\""+lv+"\" data-score=\""+scoreForNode(i)+"\" data-node=\""+i+"\" style=\"left:"+x+"%;top:"+y+"%\" title=\""+esc(n.date)+" "+esc(n.title)+"\"></button>";
+  });
+  ["5月","8月","10月","12月"].forEach(function(m,i){
+    h+="<span class=\"xlab\" style=\"left:"+(4+i/3*92)+"%\">"+m+"</span>";
+  });
+  h+="</div><p class=\"note\">每个点是一个主线事件，横轴是日期先后，纵轴是它到达的验证层级。同一问题可能出现多次，点的颜色和网格视图一致。点一个点看详情。</p>";
+  document.getElementById("plot-view").innerHTML=h;
+}
+function scoreForNode(i){
+  var best=-1;
+  SCORE.forEach(function(x,j){if(x.ev===i&&(best<0||x.level>SCORE[best].level))best=j});
+  return best;
+}
+function renderTable(){
+  document.getElementById("table-view").innerHTML="<table><thead><tr><th>问题</th><th>领域</th><th>层级</th><th>谁解的</th><th>证明形式</th></tr></thead><tbody>"
+    +SCORE.map(function(x,i){
+      return "<tr data-score=\""+i+"\"><td><b>"+esc(x.zh)+"</b><br><span class=\"note\">"+esc(x.en)+"</span></td><td>"+esc(x.field)+"</td>"
+        +"<td><span class=\"lvtag lv"+x.level+"\">第 "+x.level+" 层</span></td><td>"+esc(x.who)+"</td><td>"+SB_PROOF[x.proof]+"</td></tr>";
+    }).join("")+"</tbody></table>";
+}
+function openDetail(i){
+  if(i<0||!SCORE[i])return;
+  var x=SCORE[i];
+  var dots="";for(var k=1;k<=7;k++)dots+="<i class=\""+(k<=x.level?(x.level<=3?"":(x.level<=5?"hi":"top")):"")+"\"></i>";
+  var ev=NODES[x.ev];
+  var jump=ev?"<button type=\"button\" class=\"detail-jump\" data-ev=\""+x.ev+"\">看这个事件的完整展开 →</button>":"";
+  var link=x.url?"<div class=\"detail-block\"><h4>公开来源</h4><a href=\""+x.url+"\" target=\"_blank\" rel=\"noopener\">"+esc(x.urlText)+"</a></div>":"";
+  document.getElementById("detail-inner").innerHTML="<button type=\"button\" class=\"detail-close\" id=\"detail-close\">关闭</button>"
+    +"<h3 class=\"detail-title\">"+esc(x.zh)+"</h3><p class=\"detail-en\">"+esc(x.en)+"</p>"
+    +"<div class=\"detail-ladder\">"+dots+"</div><p class=\"detail-lvname\">现在到第 "+x.level+" 层 · "+SB_LV[x.level]+"</p>"
+    +"<div class=\"detail-block\"><h4>这个问题是什么</h4>"+esc(x.bg)+"</div>"
+    +"<div class=\"detail-block\"><h4>为什么停在这一层</h4>"+esc(x.lvnote)+"</div>"
+    +"<div class=\"detail-block\"><h4>谁解的</h4>"+esc(x.who)+"</div>"
+    +"<div class=\"detail-block\"><h4>证明形式</h4>"+SB_PROOF[x.proof]+"。<br>"+esc(x.proofNote)+"</div>"
+    +link+"<div>"+jump+"</div>";
+  document.getElementById("detail-panel").classList.add("open");
+  document.getElementById("detail-mask").classList.add("open");
+  document.getElementById("detail-panel").setAttribute("aria-hidden","false");
+  document.getElementById("detail-close").addEventListener("click",closeDetail);
+  var jb=document.querySelector("#detail-inner .detail-jump");
+  if(jb)jb.addEventListener("click",function(){
+    closeDetail();
+    var card=document.querySelector(".ev[data-i=\""+jb.getAttribute("data-ev")+"\"]");
+    if(!card)return;
+    card.scrollIntoView({behavior:"smooth",block:"center"});
+    if(!card.classList.contains("open")){var eb=card.querySelector(".expandbtn");if(eb)eb.click()}
+    card.classList.add("flash");setTimeout(function(){card.classList.remove("flash")},2600);
+  });
+}
+function closeDetail(){
+  document.getElementById("detail-panel").classList.remove("open");
+  document.getElementById("detail-mask").classList.remove("open");
+  document.getElementById("detail-panel").setAttribute("aria-hidden","true");
+}
+document.getElementById("detail-mask").addEventListener("click",closeDetail);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail()});
+function bindDash(){
+  Array.prototype.forEach.call(document.querySelectorAll("#dashboard [data-score]"),function(el){
+    el.addEventListener("click",function(){openDetail(Number(el.getAttribute("data-score")))});
+  });
+}
+document.getElementById("view-tabs").addEventListener("click",function(e){
+  var b=e.target.closest("[data-view]");if(!b)return;
+  DASH_VIEW=b.getAttribute("data-view");
+  Array.prototype.forEach.call(this.querySelectorAll("[data-view]"),function(t){t.setAttribute("aria-selected",t===b?"true":"false")});
+  ["grid","plot","table"].forEach(function(v){document.getElementById(v+"-view").hidden=(v!==DASH_VIEW)});
+});
+renderGrid();renderPlot();renderTable();bindDash();
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function bars(el,rows,max){
