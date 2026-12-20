@@ -58,6 +58,44 @@ h1 em{font-style:normal;color:var(--anthropic)}
 .hero-nums .l{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.7}
 .warnbox{margin:22px 0 0;border:3px dashed var(--warn);padding:18px 20px;background:repeating-linear-gradient(45deg,transparent 0 14px,var(--hatch) 14px 28px);line-height:1.85}
 .warnbox b{color:var(--warn)}
+/* ---------- scoreboard (中文增补) ---------- */
+.sb-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.sb-stats span{border:2px solid var(--line);background:var(--paper);padding:8px 14px;font-size:14px;font-weight:700;line-height:1.6}
+.sb-stats span b{font-family:"Archivo Black","Noto Sans SC",sans-serif;font-size:19px;margin-right:6px}
+.sb-ctrl{margin-bottom:18px}
+.sb-ctlline{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:8px}
+.sb-ctllab{font-size:13px;font-weight:900;color:var(--muted);margin-right:4px;min-width:104px}
+.sb-chip{background:var(--soft);color:var(--ink);border:2px solid var(--line);padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer;line-height:1.5;min-height:40px}
+.sb-chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sb-chip:hover{background:var(--ink);color:var(--bg)}
+.sb-wrap{overflow-x:auto;border:3px solid var(--line);background:var(--paper)}
+.sb-table{width:100%;border-collapse:collapse;font-size:14px;min-width:960px}
+.sb-table th,.sb-table td{border:2px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left;line-height:1.7}
+.sb-table thead th{background:var(--ink);color:var(--bg);font-weight:900;font-size:13.5px;white-space:nowrap}
+.sb-table tbody tr:nth-child(even){background:var(--soft)}
+.sb-name{font-weight:900;font-size:16px;display:block;line-height:1.5}
+.sb-en{display:block;font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace;margin-top:1px}
+.sb-bg{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.65}
+.sb-lv{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:7px}
+.sb-lv i{width:13px;height:13px;border:2px solid var(--line);display:inline-block}
+.sb-lv i.on{background:var(--warn)}
+.sb-lv i.on.hi{background:var(--verify)}
+.sb-lv i.on.top{background:var(--civic)}
+.sb-lvt{font-size:13px;font-weight:900;white-space:nowrap}
+.sb-lvt.claim{color:var(--warn)}
+.sb-lvt.machine{color:var(--verify)}
+.sb-lvt.review{color:var(--civic)}
+.sb-lvnote{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.sb-who{font-size:13.5px}
+.sb-proof{font-size:13.5px}
+.sb-proof b{font-weight:900}
+.sb-proof .pn{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.sb-evtxt{font-size:12.5px;color:var(--muted);line-height:1.6}
+.sb-evtxt a{color:var(--big);font-weight:700;text-decoration:underline}
+.sb-jump{display:inline-block;margin-top:7px;background:var(--paper);color:var(--ink);border:2px solid var(--line);padding:5px 10px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.5}
+.sb-jump:hover{background:var(--ink);color:var(--bg)}
+.ev.flash{outline:5px solid var(--verify);outline-offset:3px}
+
 /* ---------- sticky nav ---------- */
 nav.toc{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--line)}
 nav.toc .wrap{display:flex;flex-wrap:wrap;gap:2px 4px;padding-top:8px;padding-bottom:8px}
@@ -285,6 +323,7 @@ footer .mono{word-break:break-all}
 </div></header>
 
 <nav class="toc" aria-label="页面目录"><div class="wrap">
+  <a href="#scoreboard">看问题记分板</a>
   <a href="#timeline">看双泳道时间线</a>
   <a href="#ladder">看验证阶梯</a>
   <a href="#compare">看两类项目对照</a>
@@ -297,9 +336,23 @@ footer .mono{word-break:break-all}
 
 <main class="wrap">
 
+<section id="scoreboard">
+  <div class="sec-head"><span class="no">中文增补</span>
+    <h2>把页面里出现过的问题列成一张记分板：哪些被拿下了，哪些还停在宣称</h2>
+    <p>这张表只收录本页面已经写到的问题，不额外增加，也不声称覆盖数学的全部开放问题。每个问题按本页面的七层验证阶梯标注它到达的层级——停在哪一层，就说明它还差哪几步。中文名和一句话背景是为中文读者加的，英文原名可以在维基百科核对。状态口径和本页其余部分完全一致：机器检查通过不等于同行评审完成，同行评审完成也不等于正式承认。</p>
+  </div>
+  <div class="sb-stats" id="sb-stats"></div>
+  <div class="sb-ctrl" id="sb-ctrl"></div>
+  <div class="sb-wrap"><table class="sb-table">
+    <thead><tr><th>问题</th><th>领域</th><th>当前层级</th><th>谁解的</th><th>证明形式</th><th>证据与查看</th></tr></thead>
+    <tbody id="sb-body"></tbody>
+  </table></div>
+  <p class="note" style="margin-top:14px">这张表借用了 Damon Binder 维护的 Mathocalypse Tracker 的记分板形式，但只收录本页面已有的问题，并加上中文译名、一句话背景和本页的七层验证口径。原项目英文页面在 <a href="https://defensesindepth.bio/mathocalypse-tracker/" target="_blank" rel="noopener">defensesindepth.bio/mathocalypse-tracker</a>。原项目把「有公开证明」记为已解决；这里按本页口径继续往下分，例如黎曼猜想标在第 5 层，BSD 秩命题标在第 1 层，两者都没有完成同行评审和正式承认。</p>
+</section>
+
 <section id="timeline">
   <div class="sec-head"><span class="no">第一部分</span>
-    <h2>十六个主线事件分成两条轨道，左边是大厂项目，右边是民间项目、大学项目、匿名项目和独立验证工作。</h2>
+    <h2>十九个主线事件分成两条轨道，左边是大厂项目，右边是民间项目、大学项目、匿名项目和独立验证工作。</h2>
     <p>每条轨道里的事件按时间先后排列。2026 年 11 月 20 日黎曼猜想被宣称证明，是这一轮事件的转折点，所以这一条的边框标成橙色。</p>
   </div>
   <div class="legend" aria-label="页面里颜色和边框分别代表什么">
@@ -904,6 +957,109 @@ var CATS={
   anon:{name:"身份没有公开的个人项目",color:"var(--anon)"},
   verify:{name:"公司之外的独立验证工作",color:"var(--gold)"}
 };
+/* 中文增补：问题记分板。只收录本页面 NODES 与 MORE 里已经写到的问题。
+   level 对应本页七层验证阶梯；proof 取 written / formal / both / none；
+   ev 指向 NODES 下标，用于一键跳到对应的事件卡片。 */
+var SCORE=[
+{zh:"黎曼猜想",en:"Riemann hypothesis",bg:"问 zeta 函数的非平凡零点是不是都落在实部等于二分之一的直线上，是千禧年大奖难题之一。",field:"数论",level:5,lvnote:"Mathlib 倡议确认代码证明的是已经审定的黎曼猜想陈述；梅纳德评可信度 98% 到 99%；Sutherland 发现同一份证明还覆盖了广义黎曼猜想。",who:"Anthropic 的莱文特·阿尔珀格，用了 Claude 辅助",proof:"formal",proofNote:"约 1700 万行 Lean 形式化证明，后来被压缩到几万到几十万行",ev:6},
+{zh:"广义黎曼猜想",en:"Generalized Riemann hypothesis",bg:"黎曼猜想的推广版本。Sutherland 检查后发现，证明黎曼猜想的那份代码同时也证明了它。",field:"数论",level:5,lvnote:"和黎曼猜想来自同一份证明，陈述对应关系已由 Mathlib 方面确认。",who:"同一份证明，由 MIT 的 Sutherland 发现其覆盖范围",proof:"formal",proofNote:"与黎曼猜想共用同一份 Lean 证明",ev:6},
+{zh:"abc 猜想",en:"abc conjecture",bg:"当 a 加 b 等于 c 且三者没有共同素因子时，c 通常不能比不同素因子的乘积大太多。",field:"数论",level:4,lvnote:"12 月 7 日只有 41 个陈述和 0 个证明；12 月 16 日 Sutherland 独立检查通过，41 条声明全部被证明，448 项检查、50 次重放和 480 项额外检查全过，但声明是否准确表达原本想证的命题仍未解决。",who:"莱文特·阿尔珀格宣称，MIT 的 Andrew Sutherland 独立验证",proof:"formal",proofNote:"可读版 14579190 行 Lean，通过独立机器检查",url:"https://math.mit.edu/~drew/alpoge-anon-claude/index.html",urlText:"MIT 验证页",ev:13},
+{zh:"扩展黎曼假设",en:"Extended Riemann hypothesis",bg:"把黎曼猜想推广到数域上的戴德金 zeta 函数；普通黎曼猜想是它的一个特殊情形。",field:"数论",level:4,lvnote:"MIT 验证页记录了 1081 个模块、199784 行 Lean 的检查结果，全部通过。Rubinstein 和 Sutherland 也分别运行过，但两人都强调机器检查确认的是写进代码的陈述，不等于同行评审。",who:"OpenAI 的内部模型",proof:"formal",proofNote:"199784 行 Lean，通过公开记录的独立机器检查",url:"https://math.mit.edu/~drew/erh/",urlText:"MIT 验证页",ev:15},
+{zh:"奇点消解与半稳定约化",en:"Resolution of singularities",bg:"大意是把带奇点的几何对象处理成光滑对象。特征零的版本由广中平佑在 1964 年证明并获菲尔兹奖，其他特征一直没解决。",field:"代数几何",level:4,lvnote:"一位匿名人士发来 450 万行 Lean 代码，普林斯顿大学的 Kollár 和 Bhatt 花了两天编译通过，并公开了结果和一篇由大语言模型写成的解释性论文。",who:"匿名人士，普林斯顿大学的 Kollár 与 Bhatt 编译",proof:"formal",proofNote:"450 万行 Lean，两位数学家编译通过",ev:12},
+{zh:"六维球面辅结构",en:"Framing of the 6-sphere",bg:"拓扑学问题，公开材料没有解释它的数学内容，只说它达到菲尔兹奖水平，是第一个用人机协作方式做出的同级成果。",field:"拓扑学",level:4,lvnote:"阿尔珀格宣称的结果后来由 OpenAI 用形式化方法确认，相当于一家公司做出的成果由另一家公司用计算机检查了一遍。",who:"Anthropic 的莱文特·阿尔珀格，OpenAI 用形式化方法确认",proof:"formal",proofNote:"由 OpenAI 做形式化确认",ev:1},
+{zh:"对称 q 稳定性猜想",en:"Symmetric q-stability conjecture",bg:"南开大学于磊提出：一个只输出 0 或 1 的平衡规则受到随机噪声干扰时，哪种规则最能保住原来的信息。",field:"理论计算机科学",level:4,lvnote:"谷歌团队宣称证明了参数 q 在二分之一到 9 之间时复制单个输入比特的规则最优。作者团队自己完成了 30 次分段检查，但截至公开材料，团队之外的人还没有完整重跑，论文也没有完成同行评审。",who:"谷歌研究团队",proof:"formal",proofNote:"1781952636 行 Lean，绝大部分是机器生成的数值证书",ev:14},
+{zh:"纳维-斯托克斯方程（C、D 版本）",en:"Navier–Stokes (versions C and D)",bg:"描述黏性流体运动的方程，解是否存在、是否光滑是千禧年难题之一。C、D 两个版本带外力项，被认为是不太自然的版本。",field:"偏微分方程",level:3,lvnote:"OpenAI 宣称证明通过形式化验证，但伦敦国王学院和剑桥大学的数学家在 2026 年 10 月指出，人类阅读版证明和 Lean 版本在若干地方并不完全一致；克莱数学研究所也没有确认千禧年难题已被解决。",who:"OpenAI 的内部推理模型",proof:"both",proofNote:"有书面证明和 Lean 版本，两者一致性受到质疑",ev:2},
+{zh:"纳维-斯托克斯方程（A、B 主版本）",en:"Navier–Stokes (versions A and B)",bg:"方程的两个主要版本。2026 年 11 月 20 日，阿尔珀格在宣称证明黎曼猜想的同一天宣称解决了这两个版本。",field:"偏微分方程",level:2,lvnote:"公开材料只记录了宣称，没有交代这两个主版本的证明验证到了什么程度。同一天黎曼猜想的证明通过了机器检查，但那是另一份工作。",who:"Anthropic 的莱文特·阿尔珀格与合作者 Bantaymaster",proof:"formal",proofNote:"公开材料未说明验证程度",ev:6},
+{zh:"哥德巴赫猜想",en:"Goldbach conjecture",bg:"每个大于 2 的偶数都可以写成两个质数之和。",field:"数论",level:2,lvnote:"山东大学团队证明的是一个有条件的版本：两种附加谱假设中任意一种成立，并且广义黎曼猜想也成立时，哥德巴赫猜想才成立。条件没满足之前不能算无条件证明。论文里没有声明使用 AI。",who:"山东大学的刘建亚院士和李嘉旻",proof:"written",proofNote:"有条件的书面证明，宣称通过形式化验证，可信度 99.99%",ev:5},
+{zh:"Schanuel 猜想",en:"Schanuel's conjecture",bg:"一组彼此没有有理比例关系的复数，和它们各自的指数值合在一起，至少包含同样数量的代数无关数。",field:"数论",level:2,lvnote:"OpenAI 公开了 21 页手写稿。智利天主教大学数学家 Hector Pasten 评价说这个证明很短、特别值得注意，但这只是一位数学家的公开评价，不是数学界的正式确认。",who:"OpenAI 的内部模型",proof:"written",proofNote:"21 页手稿，已公开",url:"https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",urlText:"公开手稿 PDF",ev:15},
+{zh:"不变子空间问题",en:"Invariant subspace problem",bg:"在无限维可分希尔伯特空间上，每个有界线性算子是不是都必然有一个非平凡的不变子空间。这个问题悬置了上百年。",field:"泛函分析",level:2,lvnote:"Anthropic 用一篇 5 页的论文给出了反例，论文宣称已经通过了形式化验证。陶哲轩在 AI 辅助下用 1 小时读完论文。公开材料没有交代是否有其他人独立验证过。",who:"Anthropic，论文中的反例由 Claude 给出",proof:"both",proofNote:"5 页论文，宣称已通过形式化验证",ev:10},
+{zh:"Beal 猜想",en:"Beal conjecture",bg:"如果两两互质的正整数 A、B、C 满足 A 的 x 次方加 B 的 y 次方等于 C 的 z 次方，且指数都大于 2，这个等式不成立。费马大定理是它的一个特殊情形。",field:"数论",level:1,lvnote:"四篇手稿还没有完成人类同行评审，公开材料没有给出独立数学家的复核结果，也没有独立检查器跑完的记录。截至 2026 年 12 月 20 日中午只能确认提出了宣称。",who:"OpenAI 的内部模型",proof:"written",proofNote:"手稿，无独立验证",ev:16},
+{zh:"费马大定理（新证明）",en:"Fermat's Last Theorem (a new proof)",bg:"这个定理已经被怀尔斯证明过。这次是 OpenAI 从 Beal 猜想推出的一个新的证明，不是这一定理第一次被证明。",field:"数论",level:1,lvnote:"和 Beal 猜想手稿同一批公开，没有同行评审，也没有独立验证记录。",who:"OpenAI 的内部模型",proof:"written",proofNote:"手稿，无独立验证",ev:16},
+{zh:"BSD 猜想的秩命题",en:"Birch and Swinnerton–Dyer (rank part)",bg:"一条椭圆曲线上独立有理点的个数，等于它的 L 函数在 s 等于 1 处的零点阶数。BSD 猜想是克雷千禧年大奖难题之一。",field:"数论",level:1,lvnote:"只证了秩相等，没有确定主导系数；提交仓库更新的贡献者说自己只比对了 6 个题干，没有在本地运行 Lean 或 Comparator；没有独立数学家复核，挑战文件里对应的命题仍用 sorry 占位。克雷数学研究所官网仍把 BSD 列为未解决。",who:"OpenAI 的内部模型",proof:"written",proofNote:"896 页预印本，另有约 23600 个 Lean 文件但没人跑过",ev:18},
+{zh:"单位距离猜想",en:"Unit distance conjecture",bg:"Erdős 提出的离散几何问题：在平面上放 n 个点，这些点之间最多能有多少对点的距离恰好等于 1。",field:"离散几何",level:1,lvnote:"公开材料只提到引用了奇诺尔曼对这件事的评价，没有说这个证明后来验证到了什么程度。只能确认 OpenAI 宣称解决。",who:"OpenAI 的内部推理模型",proof:"none",proofNote:"公开材料没有可检查的证明",ev:0},
+{zh:"全维度局部光滑性猜想",en:"Global local smoothing conjecture",bg:"调和分析领域的猜想，公开材料说解决它相当于一举解决这个领域的四大猜想，用的工具和张量、四元数有关。",field:"调和分析",level:1,lvnote:"OpenAI 在 2026 年 10 月 27 日集中公布的三个成果之一，公开材料没有逐项说明每个成果验证到了什么程度。",who:"OpenAI 的内部推理模型",proof:"written",proofNote:"公开材料未说明验证程度",ev:4},
+{zh:"指数时间假设（ETH）",en:"Exponential Time Hypothesis",bg:"复杂度理论中的假设，大意是某些问题必然需要指数级时间才能解决。",field:"复杂度理论",level:1,lvnote:"OpenAI 宣称推翻了这个假设。同一天公布的还有全维度局部光滑性猜想和关于 QCD、标准模型的成果，公开材料没有逐项说明验证程度。",who:"OpenAI 的内部推理模型",proof:"written",proofNote:"公开材料未说明验证程度",ev:4},
+{zh:"VP 不等于 VNP",en:"VP ≠ VNP",bg:"P 和 NP 在代数计算模型下的对应概念，可以看作 P 不等于 NP 的代数版本，但两个结论不能互相推出。",field:"复杂度理论",level:1,lvnote:"Anthropic 先公布，论文署名作者是 Claude；5 小时后 OpenAI 独立公布了同样的结论。双方都宣称可信度是 99.99%，公开材料没有交代是否有第三方独立验证。",who:"Anthropic 先公布，OpenAI 5 小时后公布同样结论",proof:"written",proofNote:"有论文，双方都宣称可信度 99.99%",ev:7},
+{zh:"四维光滑庞加莱猜想",en:"Smooth Poincaré conjecture in dimension four",bg:"三维版本的庞加莱猜想是千禧年难题里唯一一个由人类数学家解决的，解决者是佩雷尔曼。",field:"拓扑学",level:1,lvnote:"OpenAI 宣称构造出四维怪球，从而证伪这个猜想。报道发表时手稿还没有完成同行评审，也没有得到独立专家的完整确认；其中一部分构造写成了 Lean，但局部形式化不能读成整个结论已获确认。",who:"OpenAI 的内部模型",proof:"both",proofNote:"六份手稿，一部分构造写成了 Lean",ev:11}
+];
+function sbLevelClass(l){return l<=3?"claim":(l<=5?"machine":"review")}
+function sbDots(l){
+  var h="";
+  for(var i=1;i<=7;i++){
+    var cls=i<=l?("on "+(l<=3?"":(l<=5?"hi":"top"))):"";
+    h+="<i class=\""+cls+"\"></i>";
+  }
+  return h;
+}
+var SB_LV=["","仅公开宣称","公开手写稿","写成形式化陈述","机器检查通过","陈述审查完成","同行评审完成","正式承认"];
+var SB_PROOF={written:"书面证明",formal:"形式化证明",both:"书面 + 形式化",none:"无公开证明"};
+var sbF="all",sbP="all";
+var sbCtrl=document.getElementById("sb-ctrl");
+var sbStatus=[["all","全部状态"],["claim","前三层（仅宣称）"],["machine","机器检查通过"],["review","同行评审及以上"]];
+var sbProofs=[["all","全部证明形式"],["written","书面证明"],["formal","形式化证明"],["both","书面 + 形式化"],["none","无公开证明"]];
+sbCtrl.innerHTML="<div class=\"sb-ctlline\"><span class=\"sb-ctllab\">按验证层级看</span>"+sbStatus.map(function(o){return "<button type=\"button\" class=\"sb-chip\" data-f=\""+o[0]+"\" aria-pressed=\""+(o[0]==="all"?"true":"false")+"\">"+o[1]+"</button>"}).join("")+"</div>"
+ +"<div class=\"sb-ctlline\"><span class=\"sb-ctllab\">按证明形式看</span>"+sbProofs.map(function(o){return "<button type=\"button\" class=\"sb-chip\" data-p=\""+o[0]+"\" aria-pressed=\""+(o[0]==="all"?"true":"false")+"\">"+o[1]+"</button>"}).join("")+"</div>";
+(function(){
+  var n4=SCORE.filter(function(x){return x.level>=4}).length;
+  var n5=SCORE.filter(function(x){return x.level>=5}).length;
+  var n0=SCORE.filter(function(x){return x.level<=3}).length;
+  document.getElementById("sb-stats").innerHTML="<span><b>"+SCORE.length+"</b> 个问题</span>"
+    +"<span><b>"+n4+"</b> 个通过机器检查</span>"
+    +"<span><b>"+n5+"</b> 个完成陈述审查</span>"
+    +"<span><b>0</b> 个完成同行评审</span>"
+    +"<span><b>0</b> 个获正式承认</span>"
+    +"<span><b>"+n0+"</b> 个还停在前三层</span>";
+})();
+function sbRow(x){
+  var lc=sbLevelClass(x.level);
+  var ev=NODES[x.ev];
+  var jump=ev?"<button type=\"button\" class=\"sb-jump\" data-ev=\""+x.ev+"\">看事件详情 →</button>":"";
+  var link=x.url?"<br><a href=\""+x.url+"\" target=\"_blank\" rel=\"noopener\">"+esc(x.urlText)+"</a>":"";
+  var evtext=x.evidence?esc(x.evidence):"证据链接和详细经过见本页对应的事件卡片，点下面的按钮可以直接跳过去。";
+  return "<tr><td><span class=\"sb-name\">"+esc(x.zh)+"</span><span class=\"sb-en\">"+esc(x.en)+"</span><span class=\"sb-bg\">"+esc(x.bg)+"</span></td>"
+   +"<td class=\"sb-who\">"+esc(x.field)+"</td>"
+   +"<td><div class=\"sb-lv\">"+sbDots(x.level)+"</div><span class=\"sb-lvt "+lc+"\">第 "+x.level+" 层 · "+SB_LV[x.level]+"</span><span class=\"sb-lvnote\">"+esc(x.lvnote)+"</span></td>"
+   +"<td class=\"sb-who\">"+esc(x.who)+"</td>"
+   +"<td class=\"sb-proof\"><b>"+SB_PROOF[x.proof]+"</b><span class=\"pn\">"+esc(x.proofNote)+"</span></td>"
+   +"<td><span class=\"sb-evtxt\">"+evtext+link+"</span>"+jump+"</td></tr>";
+}
+function renderSB(){
+  var list=SCORE.filter(function(x){
+    if(sbF==="claim"&&x.level>3)return false;
+    if(sbF==="machine"&&x.level!==4)return false;
+    if(sbF==="review"&&x.level<6)return false;
+    if(sbP!=="all"&&x.proof!==sbP)return false;
+    return true;
+  });
+  document.getElementById("sb-body").innerHTML=list.length?list.map(sbRow).join("")
+    :"<tr><td colspan=\"6\" style=\"padding:22px\">没有符合这个组合的问题。可以点上面的「全部状态」和「全部证明形式」回到完整记分板。</td></tr>";
+  Array.prototype.forEach.call(document.querySelectorAll("#sb-body .sb-jump"),function(b){
+    b.addEventListener("click",function(){
+      var card=document.querySelector(".ev[data-i=\""+b.getAttribute("data-ev")+"\"]");
+      if(!card)return;
+      card.scrollIntoView({behavior:"smooth",block:"center"});
+      if(!card.classList.contains("open")){
+        var eb=card.querySelector(".expandbtn");
+        if(eb)eb.click();
+      }
+      card.classList.add("flash");
+      setTimeout(function(){card.classList.remove("flash")},2600);
+    });
+  });
+}
+sbCtrl.addEventListener("click",function(e){
+  var b=e.target.closest(".sb-chip");if(!b)return;
+  if(b.hasAttribute("data-f")){
+    sbF=b.getAttribute("data-f");
+    Array.prototype.forEach.call(sbCtrl.querySelectorAll("[data-f]"),function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
+  }else{
+    sbP=b.getAttribute("data-p");
+    Array.prototype.forEach.call(sbCtrl.querySelectorAll("[data-p]"),function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
+  }
+  renderSB();
+});
+renderSB();
+
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function bars(el,rows,max){
   el.innerHTML=rows.map(function(r){
